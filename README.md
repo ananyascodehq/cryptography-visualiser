@@ -23,6 +23,8 @@ Every lesson opens with its full form, what it is, how it follows from the lesso
 - **Exam notes** lists the formulas and facts for that step.
 - Underlined abbreviations show their full form when clicked.
 - Many lessons let you change the message, key or numbers.
+- The list button (or the `/` key) opens every lesson, with a search box.
+- The course page remembers where you stopped. This stays in your browser.
 
 ![RSA encryption, one step of a lesson](docs/rsa.png)
 
@@ -63,12 +65,13 @@ A push to `main` runs the tests and publishes the site to GitHub Pages.
 
 | Path | What it holds |
 |---|---|
-| `src/course.ts` | Units, sections and lesson order |
-| `src/guide.ts` | Full forms, links between lessons, sources |
-| `src/lessons/` | The steps, captions, exam notes and scenes |
-| `src/ciphers.ts`, `src/hashes.ts`, `src/curve.ts`, `src/aes.ts` | The algorithms |
-| `src/math.ts` | Turns plain notation into MathML |
-| `src/props.ts`, `src/engines.ts`, `src/art.ts` | The drawing kit |
-| `src/App.tsx` | The pages and the lesson player |
+| `src/course/` | Units, sections and lesson order (`course.ts`), full forms and sources (`guide.ts`), loading, progress and search |
+| `src/lessons/<section>/<id>.ts` | One file per lesson: its steps, captions, exam notes and scenes |
+| `src/crypto/` | The algorithms, with no drawing code |
+| `src/draw/` | The drawing kit: shapes and props, scene builders, and formulas as MathML |
+| `src/pages/`, `src/ui/` | The pages, and the parts they share |
+| `tests/` | Checks for every lesson, cipher and formula |
+
+To add a lesson, write its file, list it in `course.ts` and describe it in `guide.ts`. The tests fail if one of the three is missing. `/sheet.html?ids=rsa` on the dev server shows every step of a lesson on one page.
 
 Built with React, TypeScript and Vite. The pictures are plain SVG.

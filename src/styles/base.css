@@ -1,0 +1,254 @@
+:root {
+  --ink: #14233f;
+  --mute: #54637c;
+  --line: #dde4ee;
+  --soft: #eef3f9;
+  --blue: #2458d6;
+  --table: #cadcf3;
+  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono Variable', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 500 17px/1.45 var(--sans);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* buttons */
+button,
+.btn {
+  font: 650 16px/1 var(--sans);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  min-height: 46px;
+  padding: 0 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    transform 0.15s ease-out;
+}
+button:active,
+.btn:active {
+  transform: scale(0.98);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.btn:hover {
+  background: var(--soft);
+}
+.btn.main {
+  background: var(--blue);
+  color: #fff;
+  min-width: 116px;
+}
+.btn.main:hover {
+  background: #1b45ae;
+}
+.btn.square {
+  width: 46px;
+  padding: 0;
+  flex: none;
+}
+.move {
+  display: flex;
+  gap: 4px;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* pictures */
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--table);
+}
+.picture text {
+  font-family: var(--mono);
+  font-weight: 650;
+  text-anchor: middle;
+  user-select: none;
+}
+.picture text.say {
+  font-family: var(--sans);
+}
+.pick {
+  cursor: pointer;
+}
+.pick:hover {
+  filter: brightness(1.06);
+}
+
+/* one lesson in a list */
+.lesson {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 6px 10px 6px 0;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.lesson:hover,
+.lesson[aria-current] {
+  background: var(--soft);
+}
+.lesson i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 34px;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--line);
+  font: 700 15px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.lesson[data-done] i {
+  background: var(--blue);
+  box-shadow: none;
+  color: #fff;
+}
+.lesson span:not(.hidden) {
+  flex: 1;
+}
+.lesson b {
+  display: block;
+  line-height: 1.25;
+}
+.lesson small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.lesson > .icon {
+  color: var(--blue);
+}
+
+/* abbreviations and formulas */
+button.term {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted 2px;
+  text-decoration-color: #7fa2ec;
+  text-underline-offset: 4px;
+}
+button.term:hover {
+  color: var(--blue);
+}
+button.term:active {
+  transform: none;
+}
+.spell {
+  position: fixed;
+  z-index: 5;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.spell b {
+  margin-right: 4px;
+}
+math {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math;
+  font-size: 1.06em;
+}
+.line .math,
+aside .math {
+  color: var(--ink);
+}
+mtext {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+mtext.tail {
+  font: inherit;
+  font-family: var(--sans);
+  color: var(--mute);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spell {
+    animation: grow 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
