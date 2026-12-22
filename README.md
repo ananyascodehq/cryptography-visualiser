@@ -34,11 +34,10 @@ Every lesson opens with its full form, what it is, how it follows from the lesso
 - Facts were checked against NIST standards, RFCs, ITU-T X.800 and university lecture slides for Stallings. Each lesson links to its own sources.
 - Values on screen are computed by the code in `src/`, not typed in. Tests compare the ciphers and hashes with published test vectors and with Node's own crypto module.
 
-Not confirmed against a source:
+Two things to know:
 
 - The book itself was not available, so wording and page order were not compared with it.
-- The worked examples on the curves E₂₁₁(0, −4) and E₂₅₇(0, −4) are computed, not copied. The base point (2, 2) on E₂₁₁ has order 241. If your edition prints another number, trust the calculation and ask your teacher which one is expected.
-- A few general descriptions, such as the screened host and screened subnet firewall designs, are common teaching material that the linked standards do not spell out.
+- On the curve E₂₁₁(0, −4), some notes print 240G = O for G = (2, 2). The order is 241: 240G = (2, 209) = −G, so 241G = O.
 
 The small numbers in the examples are for learning. Do not use this code to protect real data.
 

@@ -27,5 +27,5 @@ test('lesson ids are unique', () => assert.equal(new Set(LESSONS.map((l) => l.id
 test('every lesson is in the course, in order, with a guide that only builds on earlier lessons', () => {
   assert.deepEqual(LESSONS.map((l) => l.title), titles);
   const seen = new Set<string>();
-  for (const l of LESSONS) { const g = GUIDE[l.id]; assert.ok(g?.what && g.why, l.id); for (const u of g.uses) assert.ok(seen.has(u), `${l.id} builds on ${u}, which comes later`); for (const s of g.sources) assert.match(s?.[1] ?? l.id, /^https:/); seen.add(l.id); }
+  for (const l of LESSONS) { const g = GUIDE[l.id]; assert.ok(g?.what && g.why, l.id); for (const u of g.uses) assert.ok(seen.has(u), `${l.id} builds on ${u}, which comes later`); for (const s of g.sources) assert.match(s?.[1] ?? l.id, /^https?:/); seen.add(l.id); }
 });

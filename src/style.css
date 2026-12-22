@@ -16,7 +16,7 @@ button:disabled { opacity: .35; cursor: default; }
 main { position: relative; overflow: hidden; }
 .picture { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .picture text { font-family: var(--mono); font-weight: 650; text-anchor: middle; user-select: none; }
-.float { position: absolute; z-index: 1; top: 16px; left: 16px; background: #fff; } .float.right { left: auto; right: 16px; } .float:hover { background: var(--soft); }
+.float { position: absolute; z-index: 1; top: 16px; left: 16px; background: #fff; } .float.right { left: auto; right: 16px; } .float:hover { background: var(--soft); } a.float { display: block; line-height: 46px; max-width: calc(100% - 172px); overflow: hidden; text-overflow: ellipsis; }
 .pick { cursor: pointer; } .pick:hover { filter: brightness(1.06); }
 footer { padding: 0 28px 22px; }
 .ticks { display: flex; gap: 6px; margin: 0 -28px 8px; } .ticks button { flex: 1; min-height: 24px; padding: 0; align-items: flex-start; border-radius: 0; } .ticks button::before { content: ''; width: 100%; height: 5px; background: var(--line); transition: background-color .2s; } .ticks .on::before { background: var(--blue); }
