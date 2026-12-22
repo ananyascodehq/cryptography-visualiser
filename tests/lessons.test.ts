@@ -5,6 +5,7 @@ import { COURSE, UNITS } from '../src/course/course.ts';
 import { GUIDE } from '../src/course/guide.ts';
 import type { State } from '../src/course/lesson.ts';
 import { loadAll } from '../src/course/load.ts';
+import { TABLES } from '../src/course/tables.ts';
 import { SECTION_ART, UNIT_ART } from '../src/draw/course-art.ts';
 
 const LESSONS = await loadAll();
@@ -50,4 +51,15 @@ test('every lesson file is in the course, and every section has a picture', () =
   assert.deepEqual(files.sort(), COURSE.map((e) => `${e.folder}/${e.id}.ts`).sort());
   for (const u of UNITS) for (const s of u.sections) assert.ok(SECTION_ART[s.name], s.name);
   assert.equal(UNIT_ART.length, UNITS.length);
+});
+
+test('every unit has comparison tables whose rows are full and whose lesson exists', () => {
+  assert.deepEqual(Object.keys(TABLES), ['1', '2', '3', '4', '5']);
+  for (const t of Object.values(TABLES).flat()) {
+    assert.ok(
+      COURSE.some((e) => e.id === t.lesson),
+      t.title,
+    );
+    for (const r of t.rows) assert.equal(r.length, t.rows[0].length, `${t.title}: ${r[0]}`);
+  }
 });

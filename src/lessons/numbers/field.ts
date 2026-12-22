@@ -56,8 +56,8 @@ const lesson: Lesson = {
       'Multiply by x (xtime)',
       'Shift left by one. If the degree reaches 8, reduce by ‹m(x) = x^8 + x^4 + x^3 + x + 1›, which means XOR with 0x1b.',
       [
-        'x · 57 = ae: no 1 falls off.',
-        'x · ae = 47: a 1 falls off, so 5c ⊕ 1b = 47.',
+        'x · {57} = {ae}: no 1 falls off.',
+        'x · {ae} = {47}: a 1 falls off, so {5c} ⊕ {1b} = {47}.',
         '1b comes from the AES polynomial x⁸ + x⁴ + x³ + x + 1.',
       ],
       4.4,
@@ -83,7 +83,7 @@ const lesson: Lesson = {
       'Split one factor into powers of x and use xtime repeatedly. ‹{83} = {80} + {02} + {01}›, so XOR those three multiples of 0x57 to get ‹{c1}›.',
       [
         '{57} · {83} = {c1}. This is the worked example in FIPS 197.',
-        '57 ⊕ ae ⊕ 38 = c1.',
+        '{57} ⊕ {ae} ⊕ {38} = {c1}.',
         'MixColumns in AES multiplies by 2 and 3 in just this way.',
       ],
       4.6,

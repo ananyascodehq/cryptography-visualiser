@@ -20,6 +20,7 @@ An animated course in cryptography and network security. It has 74 short lessons
 Every lesson opens with its full form, what it is, how it follows from the lesson before, which lessons it builds on, and links to check the facts. Inside a lesson:
 
 - **Next** and **Back** (or the arrow keys) move one step.
+- **Revision sheet** puts the comparison tables and exam notes of a unit on one page, ready to print.
 - **Practice** has 16 worked problems, such as RSA, S-DES and point addition. The numbers are new each time, and every step is checked.
 - **Exam notes** lists the formulas and facts for that step.
 - Underlined abbreviations show their full form when clicked.

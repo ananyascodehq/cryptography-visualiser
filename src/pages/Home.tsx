@@ -87,10 +87,18 @@ export function Home() {
         })}
       </div>
       <section ref={list} aria-live="polite">
-        <h2>
-          {unit ? `Unit ${unit}: ` : ''}
-          {UNITS[unit].name}
-        </h2>
+        <div className="unit">
+          <h2>
+            {unit ? `Unit ${unit}: ` : ''}
+            {UNITS[unit].name}
+          </h2>
+          {unit > 0 && (
+            <a className="btn" href={`#/revise/${unit}`}>
+              <Icon name="notes" />
+              Revision sheet
+            </a>
+          )}
+        </div>
         <div className="groups">
           {UNITS[unit].sections.map((s) => (
             <div key={s.name}>

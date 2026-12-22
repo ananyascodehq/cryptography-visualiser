@@ -540,7 +540,7 @@ export const STEPS: {
     line: (i) => `Addition in ‹GF(2^8)› is XOR, so each output bit is the parity of its column. The result is 0x${hex(mixed[i])}.`,
     exam: [
       'Adding in GF(2^8) is just XOR.',
-      'First byte: b3 ⊕ da ⊕ 5d ⊕ 30 = 04.',
+      'First byte: {b3} ⊕ {da} ⊕ {5d} ⊕ {30} = {04}.',
       'Write all four products in the exam, then XOR them. That is where the marks are.',
     ],
   },
