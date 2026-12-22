@@ -147,7 +147,7 @@ function Player({ lesson, step, setStep }: { lesson: Lesson; step: number; setSt
         <a className="float" href={`#/${lesson.id}`} aria-label={`About lesson ${place(lesson).no}, ${lesson.title}`}>{place(lesson).no} {lesson.title}</a>
         <button className="float right" aria-expanded={notes} onClick={() => setNotes(!notes)}>Exam notes</button>
         {notes && <aside><h2>For the exam</h2><ul>{s.exam(state).map((e) => <li key={e}><Rich text={e} notes /></li>)}</ul></aside>}
-        {lesson.inputs && <div className="inputs">{lesson.inputs.map((q) => <label key={q.name}>{q.label}<select value={state[q.name]} onChange={(e) => setState({ ...state, [q.name]: e.target.value })}>{q.options(state).map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>)}</div>}
+        {lesson.inputs && <div className="inputs">{lesson.inputs.map((q) => <label key={q.name}><span>{q.label.split(/(\w+_\w+)/).map((x, i) => (i % 2 ? <span key={i} className="math" dangerouslySetInnerHTML={{ __html: mathml(x) }} /> : x))}</span><select value={state[q.name]} onChange={(e) => setState({ ...state, [q.name]: e.target.value })}>{q.options(state).map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>)}</div>}
       </main>
       <footer>
         <div className="ticks">{lesson.steps.map((x, i) => <button key={x.title} className={i <= step ? 'on' : ''} aria-current={i === step ? 'step' : undefined} aria-label={`Step ${i + 1}: ${plain(x.title)}`} onClick={() => setStep(i)} />)}</div>

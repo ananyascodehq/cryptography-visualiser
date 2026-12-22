@@ -45,7 +45,7 @@ export function mathml(src: string, tail = ''): string {
     if ('()[]{}|'.includes(s)) return `<mo stretchy="false" form="${'([{'.includes(s) ? 'prefix' : 'postfix'}" lspace="${s === '(' && next?.s === 'mod' ? '.4em' : 0}" rspace="0">${s}</mo>`;
     if (s === ',') return '<mo separator="true">,</mo>';
     const p = q[i - 2] as { t: string; s?: string } | undefined, unary = '−±≤'.includes(s) && (!p || (p.t === 'o' && !')]}!'.includes(p.s!)));
-    return unary ? `<mo form="prefix" lspace="0" rspace="0">${s}</mo>` : /[/!.;:?′]/.test(s) ? `<mo lspace="0" rspace="0">${s}</mo>` : `<mo form="infix">${s}</mo>`;
+    return unary ? `<mo form="prefix" lspace="0" rspace="0">${s}</mo>` : /^[/!.;:?′]$/.test(s) ? `<mo lspace="0" rspace="0">${s}</mo>` : `<mo form="infix">${s}</mo>`;
   };
   const item = (): string => {
     const base = atom(); let sub = '', sup = '';
