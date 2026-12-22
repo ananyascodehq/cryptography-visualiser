@@ -14,7 +14,9 @@ export const Formula = ({ of, tail }: { of: string; tail?: string }) => (
   <span className="math" dangerouslySetInnerHTML={{ __html: mathml(of, tail) }} />
 );
 
-const variables = (s: string) => s.split(VAR).map((w, i) => (i % 2 ? <Formula key={i} of={w} /> : w));
+/** `afterTerm`: the text follows an abbreviation, so a first s is its plural and not a variable. */
+const variables = (s: string, afterTerm: boolean) =>
+  s.split(VAR).map((w, i, all) => (i % 2 && !(afterTerm && i === 1 && w === 's' && !all[0]) ? <Formula key={i} of={w} /> : w));
 
 interface Props {
   text: string;
@@ -27,7 +29,7 @@ export const Rich = memo(({ text, notes, terms = true }: Props) => {
   const seen = new Set<string>();
   const words = (s: string) =>
     s.split(TERM).map((w, i) => {
-      if (!(i % 2) || !terms || seen.has(w)) return <span key={i}>{variables(w)}</span>;
+      if (!(i % 2) || !terms || seen.has(w)) return <span key={i}>{variables(w, i > 0)}</span>;
       seen.add(w);
       return (
         <button key={i} className="term" data-term={w}>

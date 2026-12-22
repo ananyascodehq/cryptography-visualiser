@@ -29,7 +29,8 @@ export function Player({ entry, step }: { entry: Entry; step: number }) {
 function Playing({ entry, lesson, index }: { entry: Entry; lesson: Lesson; index: number }) {
   const [state, setState] = useState<State>(lesson.start ?? {}),
     [run, setRun] = useState(0),
-    [notes, setNotes] = useState(false);
+    [notes, setNotes] = useState(false),
+    [near, setNear] = useState(false);
   const step = lesson.steps[index],
     last = index === lesson.steps.length - 1,
     after = COURSE[entry.index + 1],
@@ -74,7 +75,7 @@ function Playing({ entry, lesson, index }: { entry: Entry; lesson: Lesson; index
   return (
     <>
       <main onClick={click}>
-        <Stage step={step} state={state} run={run} label={plain(`${step.title}. ${text}`)} />
+        <Stage step={step} state={state} run={run} near={near} label={plain(`${step.title}. ${text}`)} />
         <nav className="bar">
           <a className="btn square" href="#/" aria-label="Course" title="Course">
             <Icon name="home" />
@@ -104,6 +105,9 @@ function Playing({ entry, lesson, index }: { entry: Entry; lesson: Lesson; index
             </ul>
           </aside>
         )}
+        <button className="btn square zoom" aria-label={near ? 'Zoom out' : 'Zoom in'} onClick={() => setNear(!near)}>
+          <Icon name={near ? 'zoomOut' : 'zoomIn'} />
+        </button>
         {lesson.inputs && (
           <div className="inputs">
             {lesson.inputs.map((q) => (

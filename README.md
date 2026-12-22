@@ -24,6 +24,7 @@ Every lesson opens with its full form, what it is, how it follows from the lesso
 - **Practice** has 16 worked problems, such as RSA, S-DES and point addition. The numbers are new each time, and every step is checked.
 - **Exam notes** lists the formulas and facts for that step.
 - Underlined abbreviations show their full form when clicked.
+- On a phone, the magnifier doubles the picture. Drag it sideways to see the rest.
 - Many lessons let you change the message, key or numbers.
 - The list button (or the `/` key) opens every lesson, with a search box.
 - The course page remembers where you stopped. This stays in your browser.

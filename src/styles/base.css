@@ -113,6 +113,15 @@ button:disabled {
 }
 
 /* pictures */
+.pan {
+  position: absolute;
+  inset: 0;
+}
+.pan.near {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
 .picture {
   position: absolute;
   inset: 0;

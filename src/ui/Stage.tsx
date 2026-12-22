@@ -13,11 +13,14 @@ interface Props {
   finished?: boolean;
   /** Change this to play the step again. */
   run?: number;
+  /** Twice as wide as the screen, to be dragged sideways. For phones. */
+  near?: boolean;
 }
 
 /** Plays one step. It draws straight into the SVG, because going through React on every frame is too slow for phones. */
-export function Stage({ step, state, label, finished, run }: Props) {
+export function Stage({ step, state, label, finished, run, near }: Props) {
   const svg = useRef<SVGSVGElement>(null),
+    pan = useRef<HTMLDivElement>(null),
     view = useRef<SVGGElement>(null),
     still = useRef<SVGGElement>(null),
     art = useRef<SVGGElement>(null);
@@ -77,12 +80,18 @@ export function Stage({ step, state, label, finished, run }: Props) {
     return () => cancelAnimationFrame(id);
   }, [step, choice, run, finished]);
 
+  useLayoutEffect(() => {
+    pan.current!.scrollLeft = (pan.current!.scrollWidth - pan.current!.clientWidth) / 2;
+  }, [near]);
+
   return (
-    <svg ref={svg} className="picture" role="img" aria-label={label}>
-      <g ref={view}>
-        <g ref={still} />
-        <g ref={art} />
-      </g>
-    </svg>
+    <div ref={pan} className={near ? 'pan near' : 'pan'}>
+      <svg ref={svg} className="picture" role="img" aria-label={label}>
+        <g ref={view}>
+          <g ref={still} />
+          <g ref={art} />
+        </g>
+      </svg>
+    </div>
   );
 }

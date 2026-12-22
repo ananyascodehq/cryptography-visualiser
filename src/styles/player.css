@@ -95,6 +95,10 @@ select {
   cursor: pointer;
 }
 
+.zoom {
+  display: none;
+}
+
 /* under the picture */
 footer {
   padding: 0 28px 22px;
@@ -145,6 +149,22 @@ footer {
 }
 
 @media (max-width: 700px) {
+  .zoom {
+    display: inline-flex;
+    position: absolute;
+    z-index: 1;
+    right: 12px;
+    bottom: 12px;
+    background: #fff;
+  }
+  .near .picture {
+    width: 200%;
+  }
+  .inputs {
+    left: 12px;
+    right: 66px;
+    bottom: 12px;
+  }
   footer {
     padding: 0 16px 16px;
   }
