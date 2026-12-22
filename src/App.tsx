@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react';
 import { COURSE, entry } from './course/course.ts';
+import { PRACTICE } from './practice/list.ts';
 import { Home } from './pages/Home.tsx';
 import { Intro } from './pages/Intro.tsx';
 import { Player } from './pages/Player.tsx';
+import { Practice, PracticeList } from './pages/Practice.tsx';
 import { Terms } from './pages/Terms.tsx';
 import { Contents } from './ui/Contents.tsx';
 import { TermBubble } from './ui/TermBubble.tsx';
 
 const NAME = 'Cryptography, one move at a time';
 
+const PAGES: Record<string, string> = { terms: 'Full forms', practice: 'Practice' };
+
 /*
- * Addresses: #/ is the course, #/terms the full forms, #/des a lesson's introduction,
+ * Addresses: #/ is the course, #/terms the full forms, #/practice the
+ * practice problems, #/practice/rsa one of them, #/des a lesson's introduction,
  * #/des/after the same just after finishing the lesson before it, and #/des/3 its third step.
  */
 function useHash() {
@@ -29,11 +34,12 @@ export function App() {
     step = Number(part) || 0;
   useEffect(() => {
     if (step < 1) scrollTo(0, 0);
-    document.title = lesson ? `${lesson.title} | ${NAME}` : id === 'terms' ? `Full forms | ${NAME}` : NAME;
-  }, [id, step < 1]);
+    document.title = [lesson?.title ?? PAGES[id], NAME].filter(Boolean).join(' | ');
+  }, [id, step < 1, id === 'practice' && part]);
 
   const page = () => {
     if (id === 'terms') return <Terms />;
+    if (id === 'practice') return part && PRACTICE[part] ? <Practice key={part} of={entry(part)!} /> : <PracticeList />;
     if (!lesson) return <Home />;
     if (step < 1) return <Intro key={id} lesson={lesson} from={part === 'after' ? COURSE[lesson.index - 1] : undefined} />;
     return <Player key={id} entry={lesson} step={step} />;

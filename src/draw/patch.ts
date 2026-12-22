@@ -1,13 +1,18 @@
 /** Cuts a picture into its outermost elements. */
 export function pieces(art: string): string[] {
   const out: string[] = [];
-  let depth = 0, start = 0;
+  let depth = 0,
+    start = 0;
   for (let i = art.indexOf('<'); i >= 0; i = art.indexOf('<', i)) {
-    const close = art[i + 1] === '/', end = art.indexOf('>', i);
+    const close = art[i + 1] === '/',
+      end = art.indexOf('>', i);
     if (close) depth--;
     else if (art[end - 1] !== '/') depth++;
     i = end + 1;
-    if (!depth) { out.push(art.slice(start, i)); start = i; }
+    if (!depth) {
+      out.push(art.slice(start, i));
+      start = i;
+    }
   }
   return out;
 }
@@ -20,10 +25,12 @@ const parse = (html: string) => {
 
 /** Shows a list of pieces inside an SVG element, touching only the ones that differ from what is there. */
 export function patch(into: Element, old: string[], now: string[]) {
-  let a = 0, end = 0;
+  let a = 0,
+    end = 0;
   while (a < old.length && a < now.length && old[a] === now[a]) a++;
   while (end < old.length - a && end < now.length - a && old[old.length - 1 - end] === now[now.length - 1 - end]) end++;
-  const nodes = [...into.childNodes].slice(a, old.length - end), fresh = now.slice(a, now.length - end);
+  const nodes = [...into.childNodes].slice(a, old.length - end),
+    fresh = now.slice(a, now.length - end);
   if (nodes.length !== fresh.length) {
     const after = into.childNodes[old.length - end] ?? null;
     nodes.forEach((n) => n.remove());

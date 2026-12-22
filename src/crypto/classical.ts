@@ -55,3 +55,17 @@ export const columns = (s: string, key: string) =>
     .sort((a, b) => Number(key[a]) - Number(key[b]))
     .map((c) => [...s].filter((_, i) => i % key.length === c).join(''))
     .join('');
+
+/** The Hill cipher with a 2 by 2 key. */
+export const hill2 = (p: number[], k: number[][]) => range(2).map((j) => (p[0] * k[0][j] + p[1] * k[1][j]) % 26);
+
+/** Rail fence: the text on each rail. */
+export const rails = (s: string, depth: number) => {
+  const o = range(depth).map(() => ''),
+    turn = 2 * (depth - 1);
+  [...s].forEach((c, i) => {
+    const r = i % turn;
+    o[r < depth ? r : turn - r] += c;
+  });
+  return o;
+};

@@ -20,6 +20,7 @@ An animated course in cryptography and network security. It has 74 short lessons
 Every lesson opens with its full form, what it is, how it follows from the lesson before, which lessons it builds on, and links to check the facts. Inside a lesson:
 
 - **Next** and **Back** (or the arrow keys) move one step.
+- **Practice** has 16 worked problems, such as RSA, S-DES and point addition. The numbers are new each time, and every step is checked.
 - **Exam notes** lists the formulas and facts for that step.
 - Underlined abbreviations show their full form when clicked.
 - Many lessons let you change the message, key or numbers.
@@ -69,6 +70,7 @@ A push to `main` runs the tests and publishes the site to GitHub Pages.
 | `src/lessons/<section>/<id>.ts` | One file per lesson: its steps, captions, exam notes and scenes |
 | `src/crypto/` | The algorithms, with no drawing code |
 | `src/draw/` | The drawing kit: shapes and props, scene builders, and formulas as MathML |
+| `src/practice/` | The practice problems and how answers are checked |
 | `src/pages/`, `src/ui/` | The pages, and the parts they share |
 | `tests/` | Checks for every lesson, cipher and formula |
 

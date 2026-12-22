@@ -163,6 +163,9 @@ dd {
   .home header .move {
     margin-left: 0;
   }
+  .home header .btn {
+    padding: 0 9px;
+  }
   .home header .main {
     order: -1;
     width: 100%;

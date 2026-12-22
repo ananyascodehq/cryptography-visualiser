@@ -53,6 +53,10 @@ export function Home() {
             <Icon name="search" />
             Search
           </button>
+          <a className="btn" href="#/practice">
+            <Icon name="pencil" />
+            Practice
+          </a>
           <a className="btn" href="#/terms">
             <Icon name="book" />
             Full forms

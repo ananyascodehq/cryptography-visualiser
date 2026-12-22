@@ -48,7 +48,8 @@ export function Stage({ step, state, label, finished, run }: Props) {
   }, [step, choice]);
 
   // the camera glides from wherever the last step left it, but holds still when only a choice changed
-  const played = useRef<Step>(null), shown = useRef<string[]>([]);
+  const played = useRef<Step>(null),
+    shown = useRef<string[]>([]);
   useLayoutEffect(() => {
     const from = played.current && played.current !== step ? cam.current : null,
       ends = finished || reduced.matches;

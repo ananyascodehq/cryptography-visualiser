@@ -5,6 +5,7 @@ import './styles/home.css';
 import './styles/intro.css';
 import './styles/player.css';
 import './styles/contents.css';
+import './styles/practice.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 

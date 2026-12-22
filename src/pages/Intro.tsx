@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { COURSE, type Entry, entry } from '../course/course.ts';
 import { GUIDE } from '../course/guide.ts';
 import { preload } from '../course/load.ts';
+import { PRACTICE } from '../practice/list.ts';
 import { finished } from '../course/progress.ts';
 import { openContents } from '../ui/Contents.tsx';
 import { Icon } from '../ui/Icon.tsx';
@@ -37,7 +38,10 @@ export function Intro({ lesson: e, from }: { lesson: Entry; from?: Entry }) {
               <circle cx="14" cy="14" r="12" pathLength="1" />
               <path d="M8.5 14.5l4 4 7.5-8.5" pathLength="1" />
             </svg>
-            {from.title} finished. {finished().length} of {COURSE.length} lessons done.
+            <span>
+              {from.title} finished. {finished().length} of {COURSE.length} lessons done.{' '}
+              {PRACTICE[from.id] && <a href={`#/practice/${from.id}`}>Practise it</a>}
+            </span>
           </p>
         )}
         <h1>
@@ -90,6 +94,14 @@ export function Intro({ lesson: e, from }: { lesson: Entry; from?: Entry }) {
                 </li>
               ))}
             </ol>
+          </>
+        )}
+        {PRACTICE[e.id] && (
+          <>
+            <h2>Practise</h2>
+            <p>
+              <a href={`#/practice/${e.id}`}>{PRACTICE[e.id]}</a>, with new numbers each time.
+            </p>
           </>
         )}
       </div>
