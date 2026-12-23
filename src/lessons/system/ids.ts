@@ -74,7 +74,7 @@ const lesson: Lesson = {
     calc(
       'The base-rate fallacy',
       () =>
-        `Take 99% detection, 1% false positives, and 1 attack per 1000 events. By Bayes’ theorem ‹P(attack | alarm)› is only ${Math.round(bayes(0.99, 0.01, 0.001) * 100)}%, because benign events dominate.`,
+        `Take 99% detection, 1% false positives, and 1 attack per 1000 events. The chance that an alarm is a real attack, ‹P(attack | alarm)›, is only ${Math.round(bayes(0.99, 0.01, 0.001) * 100)}%, because benign events dominate.`,
       [
         'This is the base-rate fallacy.',
         'Out of 100 000: 100 attacks give 99 alarms. 99 900 normal ones give 999 alarms.',

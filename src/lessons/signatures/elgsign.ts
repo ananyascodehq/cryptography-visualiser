@@ -50,7 +50,8 @@ const lesson: Lesson = {
     ),
     match(
       'Verify',
-      (s) => `Compare ‹V_1 = α^m mod q› with ‹V_2 = (Y_A)^{S_1} (S_1)^{S_2} mod q›. Both equal ${elg(+s.m).v1}, so the signature is valid.`,
+      (s) =>
+        `Bob gets one value from the message, ‹V_1 = α^m mod q›, and one from the signature and Alice’s public key, ‹V_2 = (Y_A)^{S_1} (S_1)^{S_2} mod q›. Both equal ${elg(+s.m).v1}, so the signature is valid.`,
       (s) => {
         const e = elg(+s.m);
         return [
@@ -70,7 +71,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB_EVE,
       'Reusing K leaks the key',
-      'Two signatures with the same K share ‹S_1› and give two linear equations in two unknowns. Solve them for K, then for ‹X_A›.',
+      'Two signatures made with the same K have the same ‹S_1›, so Eve can spot them. They give her two equations with two unknowns, K and the private key ‹X_A›, and she can solve for both.',
       [
         'Two signatures with the same K give the same S1. Then K, and after it XA, can be worked out.',
         'Sony’s PlayStation 3 key leaked this way in 2010, with elliptic curve signatures.',

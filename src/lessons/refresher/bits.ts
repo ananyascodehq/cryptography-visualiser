@@ -1,6 +1,6 @@
 import type { Lesson } from '../../course/lesson.ts';
 import { PALE } from '../../draw/common.ts';
-import { AMBER, block, ease, fit, flat, INK, slab, tag, TEAL, WHITE } from '../../draw/props.ts';
+import { AMBER, block, ease, fit, flat, slab, tag, TEAL, WHITE } from '../../draw/props.ts';
 import { step } from '../../draw/scenes/step.ts';
 import { bits } from './shared.ts';
 import { range } from '../../lib/range.ts';
@@ -30,7 +30,7 @@ const lesson: Lesson = {
     step(
       'Place values',
       (s) =>
-        `A byte is 8 bits with weights ‹2^7› down to ‹2^0›. Click a bit to flip it: ${
+        `A byte is 8 bits. From the left they are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add up the ones that are on. Click a bit to flip it: ${
           bits(Number(s.v))
             .map((b, i) => (b === '1' ? 128 >> i : 0))
             .filter(Boolean)
@@ -43,7 +43,9 @@ const lesson: Lesson = {
         art:
           range(8)
             .map((i) =>
-              t > 0.5 + i * 0.15 ? flat(bx(i), 48, 0, 24, String(128 >> i), bits(Number(s.v))[i] === '1' ? INK : '#9DB2D0') : '',
+              t > 0.5 + i * 0.15
+                ? flat(bx(i), 48, 0, 24, String(128 >> i), bits(Number(s.v))[i] === '1' ? 'var(--on-slab)' : 'var(--dim)')
+                : '',
             )
             .join('') +
           switches(Number(s.v), 9) +
@@ -68,7 +70,7 @@ const lesson: Lesson = {
           cam: BCAM,
           art:
             range(8)
-              .map((i) => flat(bx(i), 48, 0, 22, String([8, 4, 2, 1][i % 4]), '#7C8FAE'))
+              .map((i) => flat(bx(i), 48, 0, 22, String([8, 4, 2, 1][i % 4]), 'var(--mute)'))
               .join('') +
             switches(v, 9) +
             [v >> 4, v & 15]

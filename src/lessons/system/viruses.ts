@@ -55,7 +55,7 @@ const lesson: Lesson = {
     ),
     packet(
       'How a virus infects a file',
-      'The virus prepends its code to an executable. On execution it runs first, infects other files, then transfers control to the original program. The file grows, which reveals it.',
+      'The virus puts its code at the front of a program. When you run the program, the virus runs first, infects other files, then starts the real program. The file grows, which reveals it.',
       [
         'The file gets longer, so it can be spotted by its size.',
         'A virus has three parts: how it infects, what triggers it, and the payload (what it does).',

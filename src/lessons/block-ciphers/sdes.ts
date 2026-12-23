@@ -18,7 +18,7 @@ const shuffle = (src: Bits, table: number[], y1: number, y2: number, m: Mat, t: 
   const x = (i: number, n: number) => 20 + (i - (n - 1) / 2) * 52;
   return (
     src.map((b, i) => block([x(i, src.length), y1], String(b), b ? WHITE : PALE, { w: 46 })).join('') +
-    src.map((_, i) => flat(x(i, src.length), y1 - 42, 0, 15, String(i + 1), '#7C8FAE')).join('') +
+    src.map((_, i) => flat(x(i, src.length), y1 - 42, 0, 15, String(i + 1), 'var(--mute)')).join('') +
     table
       .map((f, i) => {
         const p = ease(t, at + i * 0.22, 0.9);

@@ -62,7 +62,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Dual signature',
-      'Hash PI and OI separately, concatenate the two digests, hash again and sign: ‹DS = E(PR_c, H(H(PI) ∥ H(OI)))›.',
+      'Hash the payment (PI) and the order (OI) separately. Join the two digests, hash again, and sign with the cardholder’s private key: ‹DS = E(PR_c, H(H(PI) ∥ H(OI)))›.',
       [
         'DS = E(PRc, H(H(PI) || H(OI))).',
         'PIMD = H(PI), OIMD = H(OI), POMD = H(PIMD || OIMD).',

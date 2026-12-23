@@ -104,7 +104,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Application-level gateway',
-      'A proxy terminates the connection, inspects the application protocol, and opens a separate connection to the server. It is more thorough than a packet filter, and slower.',
+      'A proxy sits in the middle. It ends your connection, reads the application data, and opens its own connection to the server. It is more thorough than a packet filter, and slower.',
       [
         'Application-level gateway. The user talks to the proxy, and the proxy talks to the server.',
         'More secure than packet filters, and easy to log. But slower, with extra work on each connection.',

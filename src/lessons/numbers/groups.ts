@@ -9,7 +9,7 @@ const lesson: Lesson = {
   steps: [
     step(
       'Group axioms',
-      '‹(Z_7, +)› is closed and associative, has identity 0, and every a has the inverse ‹−a›. Those four properties make it a group. It is also commutative, so it is abelian.',
+      'Add the numbers 0 to 6 mod 7. You always stay inside the set, brackets do not matter, adding 0 changes nothing, and every number has an opposite. Those four rules make a group. Order does not matter either, so it is abelian.',
       [
         'A group needs: closure, associativity, an identity, and an inverse for every element.',
         'The identity for adding is 0.',
@@ -50,7 +50,7 @@ const lesson: Lesson = {
     ),
     step(
       '‹Z_6› is not a field',
-      'In ‹Z_6› under multiplication, ‹2 × 3 ≡ 0›, so 2 and 3 are zero divisors. The row for 2 never contains 1, so 2 has no inverse.',
+      'Look for a 1 in the row for 2. There is none, so nothing times 2 gives 1 mod 6, and 2 has no inverse. Also ‹2 × 3 ≡ 0›, which cannot happen in a field.',
       ['Z6 is a ring but not a field.', '2 and 3 are zero divisors.', 'A number has an inverse mod n only if it is relatively prime to n.'],
       3,
       (t) => ({

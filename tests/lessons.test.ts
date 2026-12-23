@@ -39,7 +39,10 @@ test('every lesson has a guide that only builds on earlier lessons', () => {
   for (const l of LESSONS) {
     const g = GUIDE[l.id];
     assert.ok(g?.what && g.why, l.id);
-    for (const u of g.uses) assert.ok(seen.has(u), `${l.id} builds on ${u}, which comes later`);
+    for (const u of g.uses) {
+      assert.ok(seen.has(u.id), `${l.id} builds on ${u.id}, which comes later`);
+      assert.ok(u.gives && LESSONS.find((x) => x.id === u.id)!.steps[u.step - 1], `${l.id}: no step ${u.step} in ${u.id}`);
+    }
     for (const s of g.sources) assert.match(s?.[1] ?? l.id, /^https?:/);
     seen.add(l.id);
   }

@@ -5,15 +5,48 @@
   --soft: #eef3f9;
   --blue: #2458d6;
   --table: #cadcf3;
+  --paper: #fff;
+  --press: #1b45ae;
+  --edge: #c3cfdf;
+  --dim: #8394ae;
+  --bad: #d4422f;
+  --bad-ink: #a62e1d;
+  --good: #17795e;
+  --slab: #e6eef8;
+  --slab-r: #c3d4e9;
+  --slab-l: #a9bfdb;
+  --on-slab: #14233f;
   --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --mono: 'Spline Sans Mono Variable', monospace;
+}
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #e8eef8;
+    --mute: #a7b5cc;
+    --line: #2c3a54;
+    --soft: #202d45;
+    --blue: #7da4ff;
+    --table: #1a2740;
+    --paper: #121b2d;
+    --press: #a3bfff;
+    --edge: #44546f;
+    --dim: #8294b2;
+    --bad: #ff7660;
+    --bad-ink: #ffa394;
+    --good: #5fd3b5;
+    --slab: #33466a;
+    --slab-r: #283856;
+    --slab-l: #202e49;
+    --on-slab: #e8eef8;
+  }
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font: 500 17px/1.45 var(--sans);
 }
@@ -86,11 +119,11 @@ button:disabled {
 }
 .btn.main {
   background: var(--blue);
-  color: #fff;
+  color: var(--paper);
   min-width: 116px;
 }
 .btn.main:hover {
-  background: #1b45ae;
+  background: var(--press);
 }
 .btn.square {
   width: 46px;
@@ -110,6 +143,10 @@ button:disabled {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+input {
+  background: var(--paper);
 }
 
 /* pictures */
@@ -169,7 +206,7 @@ button:disabled {
   width: 46px;
   height: 34px;
   border-radius: 17px;
-  background: #fff;
+  background: var(--paper);
   box-shadow: inset 0 0 0 2px var(--line);
   font: 700 15px/1 var(--sans);
   font-variant-numeric: tabular-nums;
@@ -177,7 +214,7 @@ button:disabled {
 .lesson[data-done] i {
   background: var(--blue);
   box-shadow: none;
-  color: #fff;
+  color: var(--paper);
 }
 .lesson span:not(.hidden) {
   flex: 1;
@@ -218,7 +255,7 @@ button.term:active {
   position: fixed;
   z-index: 5;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 16px;

@@ -25,7 +25,7 @@ const lesson: Lesson = {
       'Buffer overflow',
       (s) => {
         const over = NAMES[s.n].length > 8;
-        return `An 8-byte stack buffer receives ${NAMES[s.n].length} bytes with no bounds check. ${over ? 'The excess overwrites the saved return address, so the attacker controls where the function returns to.' : 'It fits, so the saved return address is intact.'}`;
+        return `The program has space for 8 bytes and copies in ${NAMES[s.n].length} without checking the length. ${over ? 'The extra bytes overwrite the return address, so the attacker decides which code runs next.' : 'They fit, so the return address is safe.'}`;
       },
       [
         'Buffer overflow. In C: gets, strcpy and sprintf do not check the length.',

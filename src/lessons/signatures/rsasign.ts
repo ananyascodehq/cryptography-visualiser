@@ -79,7 +79,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Padding: RSA-PSS',
-      'Textbook RSA signatures are malleable: ‹S(M_1) · S(M_2) = S(M_1 M_2)›. PSS hashes with a random salt before signing, which stops that and has a security proof.',
+      'With plain RSA, multiplying two signatures gives a valid signature on the product of the two messages, so Eve can make one without the key. PSS hashes in a random salt before signing, which stops that.',
       [
         'In RSA-PSS the encoded message is ‹EM = maskedDB ∥ H ∥ bc›.',
         'It has a proof of security. Older padding: PKCS #1 v1.5.',

@@ -30,7 +30,7 @@ const lesson: Lesson = {
     ),
     packet(
       'Network header',
-      'IP adds source and destination addresses. IP is best effort: it gives no confidentiality, integrity or proof of origin. IPsec adds those here.',
+      'IP adds source and destination addresses. IP hides nothing, does not detect changes, and does not prove who sent the packet. IPsec adds those here.',
       ['Network layer: IP.', 'IP makes no promise about safety, order or delivery.', 'IPsec works at this layer.'],
       [TC, D],
       [IPH, TC, D],
@@ -45,7 +45,7 @@ const lesson: Lesson = {
     beat(
       NET,
       'Hop by hop forwarding',
-      'Each router reads the IP header and forwards the packet. Any router on the path can also read, modify, drop or forge it. That is the threat model for the rest of the course.',
+      'Each router reads the IP header and forwards the packet. Any router on the way can also read it, change it, drop it or fake one. The rest of the course defends against that.',
       ['Packets can take different routes.', 'Eavesdropping, changing and faking packets are all possible. That is why we encrypt.'],
       {
         send: [

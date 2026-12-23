@@ -92,7 +92,8 @@ const lesson: Lesson = {
     ),
     calc(
       'Verify: compute ‹u_1› and ‹u_2›',
-      () => 'Compute ‹w = s^{−1} mod q›, then ‹u_1 = H(M)w mod q› and ‹u_2 = rw mod q›.',
+      () =>
+        'Bob inverts s to get ‹w = s^{−1} mod q›. He multiplies it by the hash and by r, giving two exponents: ‹u_1 = H(M)w mod q› and ‹u_2 = rw mod q›.',
       ['w = s⁻¹ mod q.', 'u1 = H(M)·w mod q. u2 = r·w mod q.'],
       (s) => {
         const d = dsa(+s.h);

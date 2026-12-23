@@ -18,7 +18,7 @@ const lesson: Lesson = {
   steps: [
     step(
       'Bytes as polynomials',
-      'In ‹GF(2^8)› each byte is a polynomial of degree at most 7 with coefficients in ‹GF(2)›. 0x57 is ‹x^6 + x^4 + x^2 + x + 1›.',
+      'Read the 8 bits of a byte as the coefficients of a polynomial, from ‹x^7› down to 1. This is how ‹GF(2^8)› treats bytes. 0x57 is ‹x^6 + x^4 + x^2 + x + 1›.',
       [
         'The field is GF(2^8). It has 256 elements, one for each byte.',
         '57 in hex is 0101 0111.',
@@ -31,7 +31,7 @@ const lesson: Lesson = {
           GR(0x57, -20, AMBER) +
           pw
             .map((p, i) =>
-              t > 0.4 + i * 0.15 ? flat(20 + (i - 3.5) * 54, 46, 0, 24, p, bit8(0x57)[i] === '1' ? '#14233F' : '#9DB2D0') : '',
+              t > 0.4 + i * 0.15 ? flat(20 + (i - 3.5) * 54, 46, 0, 24, p, bit8(0x57)[i] === '1' ? 'var(--on-slab)' : 'var(--dim)') : '',
             )
             .join(''),
       }),

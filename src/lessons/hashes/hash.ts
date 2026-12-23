@@ -67,7 +67,7 @@ const lesson: Lesson = {
   steps: [
     flowStep(
       'Fixed-size digest',
-      '‹h = H(M)› maps input of any length to a fixed-length digest. There is no key, and anyone can compute it. Being many-to-one, it must have collisions.',
+      'A hash takes a message M of any length and gives a digest of fixed length: ‹h = H(M)›. There is no key. There are more messages than digests, so some messages must share one. That is a collision.',
       [
         'h = H(M). There is no key.',
         'Used in MACs, signatures, password files and checking for changes.',
@@ -156,7 +156,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Merkle-Damgård construction',
-      'Split the padded message into blocks and iterate a compression function: ‹CV_i = f(CV_{i−1}, Y_{i−1})›. The last chaining value is the digest. MD5, SHA-1 and SHA-2 all work this way.',
+      'Split the padded message into blocks. A compression function f takes the result so far and the next block, and gives a new result. The last result is the digest. MD5, SHA-1 and SHA-2 all work this way.',
       [
         'This is the Merkle-Damgård design. f is the compression function.',
         'CV_i = f(CV_(i−1), Y_(i−1)). IV = CV_0.',

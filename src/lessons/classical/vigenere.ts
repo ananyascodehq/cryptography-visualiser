@@ -25,7 +25,7 @@ const lesson: Lesson = {
     ),
     step(
       'Encrypt',
-      '‹C_i = (P_i + K_{i mod m}) mod 26›. The plaintext letter E encrypts to I, T and G in different positions, which flattens the frequencies.',
+      'Add each plaintext letter to the key letter above it, mod 26: ‹C_i = (P_i + K_{i mod m}) mod 26›. The letter E encrypts to I, T and G in different positions, which flattens the frequencies.',
       [`WEAREDISCOVERED becomes ${vigenere(VP, VK)}.`, 'C_i = (P_i + K_i) mod 26.'],
       4,
       (t) => ({
@@ -66,7 +66,7 @@ const lesson: Lesson = {
     ),
     step(
       'The one-time pad',
-      'Use a truly random key as long as the message, only once. Every plaintext of that length is then equally consistent with C, which gives perfect secrecy.',
+      'Use a truly random key as long as the message, only once. For any message of that length, some key would give the same ciphertext, so Eve cannot tell which message is real. This is perfect secrecy.',
       [
         'This is the one-time pad. It is the only cipher with perfect secrecy.',
         'Rules: truly random, as long as the message, never used again.',

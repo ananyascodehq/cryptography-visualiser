@@ -61,7 +61,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB_EVE,
       'Forgery on plain CBC-MAC',
-      'If T is the tag of a one-block message X, then ‹X ∥ (X ⊕ T)› has the same tag T. So plain CBC-MAC is unsafe when message lengths vary.',
+      'Eve sees a one-block message X with tag T. She sends X followed by ‹X ⊕ T›. The chaining cancels T, so this longer message has the same tag. Plain CBC-MAC is unsafe when lengths vary.',
       ['If T = E(K, X), then the message X || (X ⊕ T) also has tag T.', 'So plain CBC-MAC is safe only for messages of one fixed length.'],
       {
         send: [
@@ -72,7 +72,7 @@ const lesson: Lesson = {
     ),
     step(
       'Subkeys ‹K_1› and ‹K_2›',
-      'Let ‹L = E(K, 0^128)›. Then ‹K_1 = L · x› and ‹K_2 = K_1 · x› in ‹GF(2^128)›. Use ‹K_1› if the last block is complete, ‹K_2› if it was padded.',
+      'Encrypt a block of zeros to get L. Multiply it by x in ‹GF(2^128)› to get ‹K_1›, and by x again to get ‹K_2›. Use ‹K_1› if the last block is complete, ‹K_2› if it was padded.',
       [
         'L = E(K, 0^128). K1 = L · x. K2 = K1 · x, in GF(2^128).',
         'Doubling: shift left by one. If a 1 falls off, XOR the last byte with 87.',

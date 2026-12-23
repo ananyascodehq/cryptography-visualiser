@@ -47,7 +47,8 @@ const lesson: Lesson = {
     ),
     calc(
       'Verify: compute the point',
-      () => 'Compute ‹w = s^{−1} mod n›, ‹u_1 = ew› and ‹u_2 = rw›, then the point ‹X = u_1 G + u_2 Q›.',
+      () =>
+        'As in DSA, invert s: ‹w = s^{−1} mod n›. Then ‹u_1 = ew› and ‹u_2 = rw›, where e is the hash. Use them to add two multiples of public points: ‹X = u_1 G + u_2 Q›.',
       ['w = s⁻¹ mod n. u1 = e·w. u2 = r·w.', 'X = u1·G + u2·Q.'],
       (s) => {
         const d = ecdsa(+s.e);
@@ -61,7 +62,8 @@ const lesson: Lesson = {
     ),
     match(
       'Verify: compare with r',
-      (s) => `The x-coordinate of X is ${ecdsa(+s.e).X?.[0]}, which equals r. It works because ‹u_1 G + u_2 Q = (e + dr)wG = kG›.`,
+      (s) =>
+        `The x-coordinate of X is ${ecdsa(+s.e).X?.[0]}, which equals r. It works because ‹u_1 G + u_2 Q› comes out as kG, the point Alice started from.`,
       [
         'Valid if x mod n = r.',
         'Why: ‹u_1 G + u_2 Q = (e + dr)wG = kG›.',

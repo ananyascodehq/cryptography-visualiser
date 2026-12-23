@@ -37,7 +37,7 @@ const lesson: Lesson = {
     ),
     step(
       'The general case',
-      'When i is not a multiple of 4, ‹w_i = w_{i−1} ⊕ w_{i−4}›.',
+      'Most words are one XOR: the word just before, and the word four places back. ‹w_i = w_{i−1} ⊕ w_{i−4}›, whenever i is not a multiple of 4.',
       ['‹w_i = w_{i−1} ⊕ w_{i−4}›, when ‹4 ∤ i›.', `‹w_5 = w_4 ⊕ w_1›: ${w8(W[4])} XOR ${w8(W[1])} = ${w8(W[5])}.`],
       2.8,
       (t) => ({

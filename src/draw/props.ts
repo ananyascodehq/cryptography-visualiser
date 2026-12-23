@@ -51,10 +51,11 @@ export const hop = (p: number, a: Spot, b: Spot, lift = 60): [number, number, nu
 ];
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export const slab = (x: number, y: number, w: number, d: number) => box(x, y, -24, w, d, 24, ['#A9BFDB', '#C3D4E9', '#E6EEF8']);
+export const slab = (x: number, y: number, w: number, d: number) =>
+  box(x, y, -24, w, d, 24, ['var(--slab-l)', 'var(--slab-r)', 'var(--slab)']);
 const at = (p: P3) => p.map((v) => v.toFixed(1)).join(' ');
 /** Text lying flat, reading down to the right. */
-export const flat = (x: number, y: number, z: number, size: number, s: string, fill = INK) =>
+export const flat = (x: number, y: number, z: number, size: number, s: string, fill = z < 2 ? 'var(--on-slab)' : INK) =>
   `<text transform="matrix(.866 .5 -.866 .5 ${at(iso(x, y, z))})" dy=".35em" font-size="${size.toFixed(1)}" fill="${fill}">${notate(s, size).html}</text>`;
 export interface BlockLook {
   w?: number;
@@ -93,7 +94,7 @@ export function tag([x, y, z = 0]: Spot, s: string, o: { size?: number; fill?: s
     L = notate(s, size),
     w = L.wide * size * 0.56 + size * 1.3,
     h = size * 1.75;
-  return `<g transform="translate(${at([X, Y])})"${o.fade !== undefined ? ` opacity="${o.fade.toFixed(2)}"` : ''}><rect x="${o.left ? 0 : -w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${size * 0.45}" fill="${o.fill ?? '#FFFFFF'}"/><text class="say" x="${o.left ? w / 2 : 0}" dy=".35em" font-size="${size}" fill="${o.ink ?? INK}">${L.html}</text></g>`;
+  return `<g transform="translate(${at([X, Y])})"${o.fade !== undefined ? ` opacity="${o.fade.toFixed(2)}"` : ''}><rect x="${o.left ? 0 : -w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${size * 0.45}" fill="${o.fill ?? (o.ink ? '#FFFFFF' : 'var(--paper)')}"/><text class="say" x="${o.left ? w / 2 : 0}" dy=".35em" font-size="${size}" fill="${o.ink ?? (o.fill ? INK : 'var(--ink)')}">${L.html}</text></g>`;
 }
 /** A standing board. `text` and `cell` draw on its face, measured from the bottom left. */
 export function board(x: number, y: number, w: number, h: number) {

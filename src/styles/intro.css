@@ -1,88 +1,52 @@
-.intro {
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+/* the page before a lesson; the rest of its layout is in player.css */
+footer.intro {
+  padding-top: 16px;
 }
-.intro .view {
-  position: relative;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  background: var(--table);
+.intro h1 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
 }
-.intro .view .pan {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-}
-.about {
-  padding: 16px clamp(20px, 4vw, 56px) 28px;
-}
-.about nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0 0 24px -16px;
-}
-.about h1 {
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
-}
-.about h1 i {
+.intro h1 i {
   font-style: normal;
   color: var(--blue);
 }
-.about .full {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-top: 6px;
+.intro h1 small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--mute);
 }
-.about .what {
-  font-size: 1.2rem;
-  margin-top: 10px;
+.intro .line {
+  color: var(--ink);
 }
-.about h2 {
-  font-size: 1.05rem;
-  margin: 22px 0 4px;
-}
-.about p {
-  max-width: 58ch;
-  text-wrap: pretty;
-}
-.about a:not(.btn) {
+.won a,
+.about a {
   color: var(--blue);
   font-weight: 600;
   text-underline-offset: 3px;
 }
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
+.about h2 {
+  margin: 16px 0 4px;
 }
-.links .icon {
+.about ol {
+  padding-left: 22px;
+}
+.about > a {
+  display: block;
+  padding: 3px 0;
+}
+.about .icon {
   width: 15px;
   height: 15px;
   margin-left: 5px;
   vertical-align: -1px;
 }
-.steps {
-  columns: 2 220px;
-  column-gap: 28px;
-  padding-left: 22px;
-}
-.steps li {
-  padding: 4px 0;
-  break-inside: avoid;
-}
-.steps a:not(:hover) {
-  text-decoration-color: transparent;
-}
-.intro > .move {
-  position: sticky;
-  bottom: 0;
-  background: #fff;
-  padding: 12px clamp(20px, 4vw, 56px);
-  justify-content: flex-end;
+.trail {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* the tick for the lesson just finished */
@@ -91,13 +55,13 @@
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 .won svg {
   width: 28px;
   flex: none;
   fill: none;
-  stroke: #1f9d7a;
+  stroke: var(--good);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -106,27 +70,6 @@
   stroke-dasharray: 1;
 }
 
-@media (max-width: 900px) {
-  .intro {
-    display: flex;
-    flex-direction: column;
-  }
-  .intro .view {
-    order: -1;
-    height: 34dvh;
-    flex: none;
-  }
-  .intro .view .pan {
-    position: absolute;
-    height: 100%;
-  }
-  .intro .about {
-    flex: 1;
-  }
-  .intro > .move .main {
-    flex: 1;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .won svg * {
     animation: draw 0.45s ease-in-out backwards;

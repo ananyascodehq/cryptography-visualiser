@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { TERMS } from '../course/guide.ts';
-import { mathml, split } from '../draw/notation.ts';
+import { mathml, norm, split } from '../draw/notation.ts';
 
 /** A lone letter in prose is a variable: x, n, K. */
 const VAR = /(?<![\w’'\-/.])([b-zKMN])(?![\w’'\-/]|\.\w)/;
@@ -11,7 +11,11 @@ const TERM = new RegExp(
 );
 
 export const Formula = ({ of, tail }: { of: string; tail?: string }) => (
-  <span className="math" dangerouslySetInnerHTML={{ __html: mathml(of, tail) }} />
+  <span
+    className="math"
+    data-copy={norm(of).replace(/\{(\w)\}/g, '$1') + (tail ?? '')}
+    dangerouslySetInnerHTML={{ __html: mathml(of, tail) }}
+  />
 );
 
 /** `afterTerm`: the text follows an abbreviation, so a first s is its plural and not a variable. */

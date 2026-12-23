@@ -12,7 +12,7 @@ const lesson: Lesson = {
   steps: [
     calc(
       'Working in a subgroup',
-      'Take primes ‹p = 23› and ‹q = 11› with ‹q | p − 1›, and a of order q. Exponents are reduced mod q, so signatures are short even when p is large.',
+      'Take a large prime p and a smaller prime q that divides ‹p − 1›. Here ‹p = 23› and ‹q = 11›. The number a repeats after q powers, so exponents stay below q and signatures stay short.',
       [
         'p = 23, q = 11 divides p − 1 = 22, a = 2, and a^q mod p = 1.',
         'Private key s = 4. Public key v = a^(−s) mod p = 13.',
@@ -50,7 +50,8 @@ const lesson: Lesson = {
     ),
     match(
       'Verify',
-      () => 'Compute ‹x′ = a^y v^e mod p›. Since ‹v = a^{−s}›, this equals ‹a^r = 18›. Accept if ‹H(M ∥ x′) = e›.',
+      () =>
+        'Bob rebuilds x from the signature and Alice’s public key: ‹x′ = a^y v^e mod p = 18›. He hashes the message with it. If the hash equals e, the signature is valid.',
       (s) => {
         const d = schnorr(+s.e);
         return [

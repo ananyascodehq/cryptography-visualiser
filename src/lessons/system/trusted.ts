@@ -66,7 +66,7 @@ const lesson: Lesson = {
     step(
       'Simple security property',
       (s) =>
-        `Bell-LaPadula, no read up: a subject may read an object only if its clearance dominates the object’s classification. You are cleared to "${LEV[+s.me]}".`,
+        `Bell-LaPadula, no read up: you may read a file only if your clearance is at least as high as its level. You are cleared to "${LEV[+s.me]}".`,
       ['Bell-LaPadula model, multilevel security.', 'Simple security property: no read up.'],
       3,
       floors('read'),

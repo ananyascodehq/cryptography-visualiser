@@ -57,7 +57,7 @@ const lesson: Lesson = {
     ),
     step(
       '‹Z_15 ≅ Z_3 × Z_5›',
-      'Each x mod 15 maps to a unique pair ‹(x mod 3, x mod 5)›. You can compute on the small residues separately and recombine at the end.',
+      'Every number from 0 to 14 has its own pair of remainders, ‹(x mod 3, x mod 5)›, and no two numbers share one. You can compute on the small residues separately and recombine at the end.',
       [
         'CRT: if the moduli are pairwise relatively prime, the remainders fix x uniquely modulo their product.',
         'It fails if the moduli share a factor.',
@@ -67,10 +67,10 @@ const lesson: Lesson = {
         cam: SC,
         art:
           range(5)
-            .map((c) => flat((c - 1.5) * 66, -160, 0, 22, String(c), '#54637C'))
+            .map((c) => flat((c - 1.5) * 66, -160, 0, 22, String(c), 'var(--mute)'))
             .join('') +
           range(3)
-            .map((r) => flat(-180, (r - 1) * 66 - 30, 0, 22, String(r), '#54637C'))
+            .map((r) => flat(-180, (r - 1) * 66 - 30, 0, 22, String(r), 'var(--mute)'))
             .join('') +
           range(15)
             .map((i) => {
@@ -85,7 +85,7 @@ const lesson: Lesson = {
     ),
     step(
       'Construct the solution',
-      '‹x = Σ a_i M_i (M_i^{−1} mod m_i) mod M› with ‹M_i = M/m_i›. The weights 70, 21 and 15 are each 1 for one modulus and 0 for the others.',
+      'The weights are 70, 21 and 15. Each leaves remainder 1 for its own modulus and 0 for the other two. Multiply each remainder by its weight, add them up, and reduce mod 105.',
       [
         'M = 105. M1 = 35, M2 = 21, M3 = 15.',
         'Inverses: 35⁻¹ mod 3 = 2, 21⁻¹ mod 5 = 1, 15⁻¹ mod 7 = 1.',

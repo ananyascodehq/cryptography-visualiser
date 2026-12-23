@@ -70,7 +70,7 @@ const lesson: Lesson = {
     ),
     step(
       'The witness loop',
-      'Compute ‹a^q mod n›, then square repeatedly. For a prime, the sequence starts at 1 or hits ‹n − 1›, because 1 has only the square roots ‹±1›. Here ‹10^7 ≡ 17› and ‹17^2 ≡ 28 ≡ −1›.',
+      'Pick a base a, compute ‹a^q mod n›, then keep squaring. For a prime, the sequence starts at 1 or hits ‹n − 1›, because 1 has only the square roots ‹±1›. Here ‹10^7 ≡ 17› and ‹17^2 ≡ 28 ≡ −1›.',
       ['10^7 mod 29 = 17. 17² mod 29 = 28 = n − 1. The test passes.', 'Why: for a prime, x² = 1 only when x is 1 or −1.'],
       4,
       mrScene(29, 10),

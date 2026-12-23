@@ -17,7 +17,7 @@ An animated course in cryptography and network security. It has 74 short lessons
 | 4. System security | Kerberos, X.509, firewalls, SET, intrusion detection, malware, trusted systems, secure coding |
 | 5. E-mail, IP and web | PGP, S/MIME, IPsec, IKE, TLS |
 
-Every lesson opens with its full form, what it is, how it follows from the lesson before, which lessons it builds on, and links to check the facts. Inside a lesson:
+Every lesson opens with a picture that joins it to the lessons it grows out of, with a label on each trail for what is handed over. The steps and links to check the facts are one click away. There is a light and a dark theme. Inside a lesson:
 
 - **Next** and **Back** (or the arrow keys) move one step.
 - **Revision sheet** puts the comparison tables and exam notes of a unit on one page, ready to print.

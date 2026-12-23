@@ -8,6 +8,7 @@ import { openContents } from '../ui/Contents.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { Formula, Rich } from '../ui/Rich.tsx';
 import { Stage } from '../ui/Stage.tsx';
+import { ThemeButton } from '../ui/ThemeButton.tsx';
 import { useLesson } from '../ui/useLesson.ts';
 
 export function Player({ entry, step }: { entry: Entry; step: number }) {
@@ -66,8 +67,7 @@ function Playing({ entry, lesson, index }: { entry: Entry; lesson: Lesson; index
   const click = (e: MouseEvent) => {
     const { set, step: to } = (e.target as Element).closest<SVGElement>('[data-set], [data-step]')?.dataset ?? {};
     if (set) {
-      const [name, value] = set.split('=');
-      setState({ ...state, [name]: value });
+      setState({ ...state, ...Object.fromEntries(set.split('&').map((s) => s.split('='))) });
     }
     if (to) goTo(Number(to));
   };
@@ -88,6 +88,7 @@ function Playing({ entry, lesson, index }: { entry: Entry; lesson: Lesson; index
               {entry.no} {entry.title}
             </span>
           </a>
+          <ThemeButton />
           <button className="btn notes" aria-expanded={notes} onClick={() => setNotes(!notes)}>
             <Icon name={notes ? 'close' : 'notes'} />
             <span>Exam notes</span>

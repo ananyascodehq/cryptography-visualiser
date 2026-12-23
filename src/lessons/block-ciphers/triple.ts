@@ -37,7 +37,7 @@ const lesson: Lesson = {
   steps: [
     flowStep(
       'Double DES',
-      '‹C = E(K_2, E(K_1, P))› uses 112 key bits. DES is not a group, so two encryptions do not collapse into one encryption under some third key.',
+      'Encrypt with one key, then again with a second: ‹C = E(K_2, E(K_1, P))›. That is 112 key bits. No single DES key does the same as the two together, so it should be stronger.',
       [
         'C = E(K2, E(K1, P)).',
         'Double DES is not equivalent to single DES under a third key, because DES is not a group (Campbell and Wiener, 1992).',
@@ -47,7 +47,7 @@ const lesson: Lesson = {
     ),
     step(
       'Meet in the middle',
-      'Given one pair (P, C), tabulate ‹E(K_1, P)› for all ‹2^56› keys and match it against ‹D(K_2, C)›. The work is about ‹2^57›, not ‹2^112›.',
+      'Eve knows one plaintext P and its ciphertext C. She encrypts P under all ‹2^56› first keys, decrypts C under all second keys, and looks for a match in the middle. That is about ‹2^57› work, not ‹2^112›.',
       [
         'X = E(K1, P) = D(K2, C).',
         'Work: about 2 × 2^56 = 2^57 steps, not 2^112. It also needs a huge table.',
@@ -84,7 +84,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Triple DES with two keys',
-      'Encrypt, decrypt, encrypt: ‹C = E(K_1, D(K_2, E(K_1, P)))›. The middle D gives no extra strength. It lets ‹K_1 = K_2› fall back to single DES.',
+      'Encrypt, decrypt, encrypt: ‹C = E(K_1, D(K_2, E(K_1, P)))›. The middle step decrypts for one reason: if ‹K_1 = K_2›, it undoes the first step and you get single DES, so old systems still work.',
       [
         'EDE: C = E(K1, D(K2, E(K1, P))).',
         'The middle step is D only so that K1 = K2 gives plain old DES. It adds no strength by itself.',

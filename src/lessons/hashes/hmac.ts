@@ -42,7 +42,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB_EVE,
       'Why not ‹H(K ∥ M)›',
-      'In a Merkle-Damgård hash the digest is the internal state. Eve can resume from it and compute ‹H(K ∥ M ∥ pad ∥ M′)› without K. This is the length extension attack.',
+      'The digest of such a hash is also its internal state. Eve can carry on hashing from the tag, add her own text ‹M′› after the message, and get a valid tag without knowing K. This is the length extension attack.',
       ['H(K || M) is open to a length extension attack with MD5, SHA-1 and SHA-2.', 'HMAC fixes this by hashing twice. (RFC 2104)'],
       {
         send: [
@@ -54,7 +54,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Nested hashing',
-      '‹HMAC(K, M) = H((K^+ ⊕ opad) ∥ H((K^+ ⊕ ipad) ∥ M))›. The outer hash hides the inner state, so extension fails.',
+      'Hash the message with one version of the key, then hash that result with another version of the key. The outer hash hides the inner state, so Eve has nothing to extend.',
       [
         'HMAC(K, M) = H[(K⁺ ⊕ opad) || H[(K⁺ ⊕ ipad) || M]].',
         'K⁺ is the key padded with zeros to one block.',

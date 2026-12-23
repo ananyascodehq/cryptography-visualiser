@@ -77,7 +77,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'The round function F',
-      '‹F(R, K) = P(S(E(R) ⊕ K))›: expand 32 bits to 48, XOR the 48-bit round key, compress to 32 with eight S-boxes, then permute.',
+      'Expand the right half from 32 bits to 48 (E), XOR the 48-bit round key, shrink back to 32 bits with eight S-boxes (S), then permute (P). In short, ‹F(R, K) = P(S(E(R) ⊕ K))›.',
       [
         'F(R, K) = P(S(E(R) ⊕ K)).',
         'E repeats 16 of the bits to get 48.',

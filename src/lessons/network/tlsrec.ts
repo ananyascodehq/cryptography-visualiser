@@ -53,7 +53,7 @@ const lesson: Lesson = {
     ),
     packet(
       'Record protocol: MAC',
-      'A MAC is computed over the fragment, its type and length, and an implicit sequence number. That exposes reordering and replay inside the connection.',
+      'The MAC covers the fragment, its type and length, and a sequence number that both sides count but never send. If Eve reorders or repeats a fragment, the MAC fails.',
       ['Step 3: add a MAC. SSL 3.0 used a design like HMAC, with 36 and 5c joined on. TLS uses real HMAC.'],
       [['b', 'Fragment 2', WHITE, 220]],
       [

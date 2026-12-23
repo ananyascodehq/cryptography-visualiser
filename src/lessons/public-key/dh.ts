@@ -74,7 +74,7 @@ const lesson: Lesson = {
     match(
       'The shared key',
       (s) =>
-        `Each side raises the received value to its own exponent. ‹Y_B^{X_A} = Y_A^{X_B} = α^{X_A X_B} mod q›, so both get ‹K = ${dh(s).k}›.`,
+        `Each side raises the value it received to its own secret exponent. The order of the exponents does not matter: ‹Y_B^{X_A} = Y_A^{X_B} mod q›. Both get ‹K = ${dh(s).k}›.`,
       (s) => {
         const d = dh(s);
         return [

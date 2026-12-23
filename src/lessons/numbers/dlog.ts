@@ -50,7 +50,7 @@ const lesson: Lesson = {
       (s) => {
         const seen = new Set(range(18, 1).map((k) => pow(+s.g, k, 19))).size;
         return seen === 18
-          ? `The order of ${s.g} mod 19 is ‹18 = p − 1›, so it generates all of ‹Z_19^*›. That makes ${s.g} a primitive root.`
+          ? `The powers of ${s.g} mod 19 reach every number from 1 to 18 before they repeat. A number that does this is called a primitive root of 19.`
           : `The order of ${s.g} mod 19 is only ${seen}, so it generates a subgroup and is not a primitive root.`;
       },
       [
@@ -97,7 +97,7 @@ const lesson: Lesson = {
                 block([x, 0], e <= k ? String(pow(+s.g, e, 19)) : '?', e === first && k === first ? TEAL : e <= k ? CORAL : NAVY, {
                   w: 32,
                   h: 26,
-                }) + flat(x, 40, 0, 15, String(e), '#54637C')
+                }) + flat(x, 40, 0, 15, String(e), 'var(--mute)')
               );
             })
             .join(''),

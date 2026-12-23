@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cryptography, one move at a time</title>
     <meta name="description" content="An animated course in cryptography and network security: 74 lessons in teaching order, from classical ciphers to TLS 1.3." />
+    <script>
+      try {
+        var t = localStorage.theme;
+      } catch {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 15v-5a6 6 0 0 1 12 0v5' fill='none' stroke='%237E8FA9' stroke-width='3.4'/><rect x='5' y='14' width='22' height='15' rx='4' fill='%23FFB62E'/><circle cx='16' cy='20' r='2.4' fill='%2314233F'/><path d='M15 20h2l1 5h-4z' fill='%2314233F'/></svg>" />
   </head>
   <body>

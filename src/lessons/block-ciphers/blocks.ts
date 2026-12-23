@@ -63,7 +63,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'The Feistel round',
-      'Split the block. Set ‹L_i = R_{i−1}› and ‹R_i = L_{i−1} ⊕ F(R_{i−1}, K_i)›. The round function F does not need to be invertible.',
+      'Split the block into halves L and R. The new left half is the old R. The new right half is the old L, XORed with F(R, K), where F mixes R with the round key. F never has to be inverted.',
       [
         'L_i = R_(i−1). R_i = L_(i−1) ⊕ F(R_(i−1), K_i).',
         'F can be anything at all. It never has to be undone.',
@@ -79,7 +79,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'Feistel decryption',
-      'Run the same structure with the round keys in reverse order. XORing the same F output twice cancels it: ‹L ⊕ F ⊕ F = L›.',
+      'Run the same rounds with the round keys in reverse order. Each round XORs in the same F output a second time, which cancels it: ‹L ⊕ F ⊕ F = L›.',
       [
         'L ⊕ F ⊕ F = L.',
         'So the same hardware or code encrypts and decrypts.',

@@ -137,7 +137,7 @@ const lesson: Lesson = {
   steps: [
     flowStep(
       'ECB: independent blocks',
-      '‹C_j = E(K, P_j)›. Each block is encrypted on its own under the same key.',
+      'Each plaintext block ‹P_j› is encrypted on its own under the same key K, giving the ciphertext block ‹C_j = E(K, P_j)›.',
       ['Electronic codebook (ECB). C_j = E(K, P_j).', 'Good for one short value, such as a key.', 'An error in one block does not spread.'],
       ECBF,
       range(3).map((i) => ({ path: [`p${i}`, `e${i}`, `c${i}`], labels: ['P', 'P', 'C'], mat: WHITE, at: 0.4 + i * 0.3 })),
@@ -152,7 +152,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'CBC: chain the blocks',
-      '‹C_j = E(K, P_j ⊕ C_{j−1})›, with a random IV in place of ‹C_0›. Equal plaintext blocks no longer produce equal ciphertext.',
+      'XOR each plaintext block with the previous ciphertext block, then encrypt: ‹C_j = E(K, P_j ⊕ C_{j−1})›. The first block uses a random IV. Equal blocks no longer look equal.',
       [
         'Cipher block chaining. C_j = E(K, P_j ⊕ C_(j−1)).',
         'Decrypt: P_j = D(K, C_j) ⊕ C_(j−1).',
@@ -175,7 +175,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'CFB: feed back ciphertext',
-      '‹C_j = P_j ⊕ E(K, C_{j−1})›. The block cipher generates a keystream from the previous ciphertext, which makes it a self-synchronising stream cipher.',
+      'Encrypt the previous ciphertext block and XOR the result with the plaintext: ‹C_j = P_j ⊕ E(K, C_{j−1})›. The block cipher now works as a stream cipher, and it recovers by itself after an error.',
       [
         'Cipher feedback. C_j = P_j ⊕ E(K, C_(j−1)).',
         'It can work on s bits at a time, such as 8.',
@@ -186,7 +186,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'OFB: feed back the keystream',
-      '‹O_j = E(K, O_{j−1})› and ‹C_j = P_j ⊕ O_j›. The keystream does not depend on the data, so a bit error in transit stays in that one bit.',
+      'Keep encrypting the last output: ‹O_j = E(K, O_{j−1})›. XOR each output with the plaintext: ‹C_j = P_j ⊕ O_j›. The keystream never sees the data, so one wrong bit in transit stays one wrong bit.',
       [
         'Output feedback. O_j = E(K, O_(j−1)), C_j = P_j ⊕ O_j.',
         'Good for noisy links such as satellite.',
@@ -198,7 +198,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'CTR: encrypt a counter',
-      '‹C_j = P_j ⊕ E(K, T_j)›, where ‹T_j› is a counter. Blocks can be processed in parallel and in any order. A counter value must never repeat under one key.',
+      'Encrypt a counter ‹T_j› and XOR it with the plaintext: ‹C_j = P_j ⊕ E(K, T_j)›. Blocks can be done in any order, or all at once. A counter value must never repeat under one key.',
       [
         'Counter mode. ‹C_j = P_j ⊕ E(K, T_j)›, with ‹T_{j+1} = T_j + 1›.',
         'Fast, can run in parallel, and any block can be read directly.',

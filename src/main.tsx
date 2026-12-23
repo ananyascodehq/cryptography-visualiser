@@ -9,6 +9,7 @@ import './styles/practice.css';
 import './styles/revise.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import './ui/copy.ts';
 
 // after a new version is published, the old lesson files are gone: fetch the new page once
 addEventListener('vite:preloadError', () => {

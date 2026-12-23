@@ -68,7 +68,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB_EVE,
       'Birthday attack on signatures',
-      'Eve prepares ‹2^{n/2}› variants of a fair contract and of a fraudulent one, and looks for a pair with equal digests. Alice’s signature on the fair one is then valid on the other.',
+      'Eve writes about ‹2^{n/2}› versions of a fair contract and as many of a fake one, and looks for two with the same digest. Alice’s signature on the fair one is then valid on the other.',
       [
         'Yuval’s birthday attack. Work: 2^(n/2) versions of each.',
         'Small changes such as an extra space make new versions.',

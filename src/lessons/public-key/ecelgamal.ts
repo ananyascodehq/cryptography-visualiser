@@ -18,7 +18,7 @@ const lesson: Lesson = {
     ),
     calc(
       'Encryption',
-      'The message is encoded as a point ‹P_m›. Alice picks a random ‹k = 41› and uses ‹kP_B› as a one-time mask: ‹C_m = {kG, P_m + kP_B}›.',
+      'Write the message as a point ‹P_m›. Alice picks a random ‹k = 41› and adds the mask ‹kP_B›, made from Bob’s public key. She sends the masked point together with kG.',
       [
         'Cm = {kG, Pm + kPB}. Two points are sent for each message point.',
         'k must be random and new every time.',
@@ -46,7 +46,7 @@ const lesson: Lesson = {
     ),
     calc(
       'Decryption',
-      'Bob computes ‹n_B(kG) = kP_B› and subtracts it: ‹P_m + kP_B − n_B(kG) = P_m›.',
+      'Bob multiplies kG by his private key. That gives the same mask, ‹n_B(kG) = kP_B›. He subtracts it from the masked point and is left with the message ‹P_m›.',
       ['Pm + kPB − nB(kG) = Pm + k(nB·G) − nB(kG) = Pm.', 'Subtracting a point means adding its mirror image.'],
       () => [
         ['kG', show(L0.c1), 'given'],

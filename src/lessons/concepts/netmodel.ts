@@ -27,7 +27,7 @@ const lesson: Lesson = {
     beat(
       T,
       'Transform the message',
-      'Alice applies a security-related transformation keyed with the secret. The opponent on the channel sees only the result.',
+      'Alice changes the message in a way that depends on the secret, for example by encrypting it. The opponent on the channel sees only the result.',
       ['Every security technique has two parts: a transformation of the message, and a secret shared by the two sides.'],
       {
         hold: { A: ['shared:Secret key'], B: ['shared:Secret key'] },
@@ -41,7 +41,7 @@ const lesson: Lesson = {
     beat(
       T,
       'Reverse the transformation',
-      'Bob inverts the transformation with the same secret. Every protocol in Units 2 to 5 is a version of this picture.',
+      'Bob has the same secret, so he can undo the change and read the message. Every protocol in Units 2 to 5 is a version of this picture.',
       [
         'Four tasks for any design:',
         '1. Design the algorithm.',

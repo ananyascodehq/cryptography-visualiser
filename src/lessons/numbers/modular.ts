@@ -12,7 +12,7 @@ const lesson: Lesson = {
     step(
       'Quotient and remainder',
       (s) =>
-        `For any integer a and ‹n > 0›, ‹a = qn + r› with ‹0 ≤ r < n›. Here ‹23 = ${Math.floor(23 / +s.n)} × ${s.n} + ${23 % +s.n}›, so ‹23 mod ${s.n} = ${23 % +s.n}›.`,
+        `Divide a by n and you get a quotient q and a remainder r smaller than n. ‹a mod n› means that remainder. Here ‹23 = ${Math.floor(23 / +s.n)} × ${s.n} + ${23 % +s.n}›, so ‹23 mod ${s.n} = ${23 % +s.n}›.`,
       (s) => [
         `a = qn + r: 23 = ${Math.floor(23 / +s.n)} × ${s.n} + ${23 % +s.n}.`,
         'q is the quotient, r is the remainder (residue), with 0 ≤ r < n.',
@@ -66,7 +66,7 @@ const lesson: Lesson = {
     step(
       'Reduce at any point',
       (s) =>
-        `Reduction respects + and ×. ‹11 × 15 = 165›, or reduce first: ‹${11 % +s.n} × ${15 % +s.n} = ${(11 % +s.n) * (15 % +s.n)}›. Both give ${165 % +s.n}. This keeps the numbers small in modular exponentiation.`,
+        `You can take remainders before or after you add and multiply. The answer is the same. ‹11 × 15 = 165›, or reduce first: ‹${11 % +s.n} × ${15 % +s.n} = ${(11 % +s.n) * (15 % +s.n)}›. Both give ${165 % +s.n}. This keeps the numbers small in modular exponentiation.`,
       (s) => [
         '(a + b) mod n = [(a mod n) + (b mod n)] mod n.',
         '(a × b) mod n = [(a mod n) × (b mod n)] mod n.',

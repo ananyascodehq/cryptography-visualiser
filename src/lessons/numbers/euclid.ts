@@ -149,7 +149,7 @@ const lesson: Lesson = {
     ),
     step(
       'Extended Euclid',
-      'Also carry x and y with ‹ax + by = gcd(a, b)›. If the gcd is 1, one of them is a modular inverse. Here ‹7^{−1} mod 160 = 23›, which is the RSA private exponent.',
+      'Run Euclid again, this time keeping track of x and y so that ‹ax + by = gcd(a, b)›. If the gcd is 1, one of them is a modular inverse. Here ‹7^{−1} mod 160 = 23›, which is the RSA private exponent.',
       [
         'This is the extended Euclidean algorithm: it finds x and y with ax + by = gcd(a, b).',
         'Rule for both columns: ‹x_i = x_{i−2} − q_i x_{i−1}›.',

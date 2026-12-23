@@ -12,7 +12,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB,
       'Generate the tag',
-      '‹T = MAC(K, M)› is a short fixed-size value that depends on the key and every bit of the message. Alice sends M and T.',
+      'Alice puts the key K and the message M through a MAC function and gets a short tag: ‹T = MAC(K, M)›. Change one bit of either and the tag changes. She sends M and T.',
       [
         'MAC = C(K, M). It is also called a cryptographic checksum.',
         'The message is not hidden. Only its origin and contents are protected.',

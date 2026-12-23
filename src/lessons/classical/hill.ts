@@ -27,7 +27,7 @@ const lesson: Lesson = {
   steps: [
     step(
       'Encode as a vector',
-      'Take m letters at a time as a row vector over ‹Z_26›. With ‹m = 3›, PAY becomes ‹(15, 0, 24)›.',
+      'Turn letters into numbers, A = 0 to Z = 25, and take m of them at a time as a row. With ‹m = 3›, PAY becomes ‹(15, 0, 24)›.',
       ['The block size is the size of the key matrix, here 3.', 'Always start counting from A = 0.'],
       2.4,
       (t) => ({
@@ -48,7 +48,7 @@ const lesson: Lesson = {
     ),
     step(
       'Multiply by the key matrix',
-      'Compute ‹C = PK mod 26›. Each output letter is a linear combination of all three plaintext letters.',
+      'Multiply the plaintext row P by the key matrix K and take the remainder mod 26: ‹C = PK mod 26›. Every ciphertext letter now depends on all three plaintext letters.',
       [
         'C = P K mod 26, with P written as a row (Stallings 6e).',
         '15×17 + 0×21 + 24×2 = 303, and 303 mod 26 = 17.',
@@ -81,7 +81,7 @@ const lesson: Lesson = {
     ),
     step(
       'Decrypt with the inverse',
-      '‹P = CK^{−1} mod 26›. The key matrix must be invertible mod 26, which needs ‹gcd(det K, 26) = 1›.',
+      'Multiply the ciphertext by the inverse of the key matrix: ‹P = CK^{−1} mod 26›. The inverse exists only if the determinant of K shares no factor with 26: ‹gcd(det K, 26) = 1›.',
       [
         'P = C K⁻¹ mod 26.',
         '‹K^{−1} = (det K)^{−1} adj(K) mod 26›.',
@@ -94,7 +94,7 @@ const lesson: Lesson = {
     ),
     step(
       'Known-plaintext attack',
-      'The cipher is completely linear. Collect m independent plaintext and ciphertext pairs and solve ‹K = P^{−1}C mod 26›. That is why modern ciphers need non-linear S-boxes.',
+      'Everything here is multiplication and addition, so the key can be solved for. With m known plaintext blocks and their ciphertexts, ‹K = P^{−1}C mod 26›. Modern ciphers add S-boxes to break this linearity.',
       [
         'The Hill cipher is strong against ciphertext-only attacks.',
         'It breaks with a known plaintext attack: K = P⁻¹ C mod 26, using m pairs for an m × m key.',

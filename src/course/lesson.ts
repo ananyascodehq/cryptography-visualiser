@@ -27,7 +27,7 @@ export interface Input {
   options: (s: State) => [value: string, text: string][];
 }
 
-/** One file in src/lessons. Art can carry data-set="name=value" and data-step="n" to make a thing clickable. */
+/** One file in src/lessons. Art can carry data-set="name=value" (or "a=1&b=0") and data-step="n" to make a thing clickable. */
 export interface Lesson {
   start?: State;
   inputs?: Input[];

@@ -45,7 +45,7 @@ const lesson: Lesson = {
     beat(
       ALICE_BOB,
       'Both together',
-      '‹Z = E(PU_b, E(PR_a, M))› gives authentication and confidentiality, at the cost of four public-key operations.',
+      'Alice signs with her private key, then encrypts with Bob’s public key: ‹Z = E(PU_b, E(PR_a, M))›. Bob gets proof of sender and secrecy, at the cost of four slow public-key operations.',
       ['Z = E(PUb, E(PRa, M)).', 'It takes four slow operations, so in practice only a small hash and a small key are handled this way.'],
       {
         hold: { A: ['private:Alice’s private', 'key:Bob’s public'], B: ['private:Bob’s private', 'key:Alice’s public'] },

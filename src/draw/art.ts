@@ -13,6 +13,7 @@ export const poly = (ps: P3[], f: string, op = 1) => path(line(ps), f, op);
 const soft = (ps: P3[], f: string) => `<path fill="${f}" stroke="${f}" stroke-width="2.4" stroke-linejoin="round" d="${line(ps)}"/>`;
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 export const mix = (a: string, b: string, t: number) => {
+  if (a[0] !== '#') return t < 0.5 ? a : b; // a theme colour, which only CSS knows
   const B = rgb(b);
   return (
     '#' +

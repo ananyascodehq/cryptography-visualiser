@@ -62,86 +62,88 @@ const SOURCES: Record<string, string[]> = {
 export interface Guide {
   full: string;
   what: string;
+  /** One sentence that carries the reader here from the lessons in `uses`. */
   why: string;
-  uses: string[];
+  /** The steps this lesson grows out of, and what each one gives it. */
+  uses: { id: string; step: number; gives: string }[];
   sources: string[][];
 }
-// id | full form | what it is | how it follows from earlier lessons | lessons it builds on | sources
+// id | full form | what it is | how it follows from earlier lessons | steps it builds on = what they give it | sources
 const TABLE = `
-bits||The notation for everything that follows: bytes, hex digits and fixed-size blocks.|A quick refresher. Skip it if you read hex comfortably.||1
-xor|Exclusive OR|Bitwise addition mod 2, the operation that mixes a key into data in almost every cipher here.|Bytes are the data. XOR is the simplest way to combine them with a key.|bits|2
-packet||How TCP, IP and link headers wrap your data, and what each router can see.|XOR protects data in principle. This shows where the data is exposed in practice.||1
-attacks||The passive and active attacks from the OSI security architecture.|You have seen that any router can touch your packets. These are the six things an attacker can do with that access.|packet|x800,glossary,1
-osi|Open Systems Interconnection|ITU-T X.800, the standard vocabulary of attacks, services and mechanisms.|You know the attacks. X.800 names the services that counter them and the mechanisms that implement those services.|attacks|x800,1
-netmodel||The general model of two principals, an opponent and a shared secret.|Services and mechanisms were abstract. This model puts them into a working design.|osi|1
-symmetric||Encryption where both sides share one secret key, and how attacks on it are classified.|The model needs a keyed transformation. Symmetric encryption is the oldest kind.|netmodel,xor|2
-caesar||A substitution cipher that shifts each letter by a fixed key.|This is the simplest instance of the symmetric model, and it shows both ways to break one: brute force and frequency analysis.|symmetric|2
-playfair||A substitution cipher on pairs of letters, using a 5 × 5 key matrix.|Caesar fell to single-letter frequencies. Playfair encrypts digrams to hide them.|caesar|2
-hill||A substitution cipher on blocks of m letters, using matrix multiplication mod 26.|Playfair handles 2 letters at a time. Hill handles any block size with linear algebra, and that linearity breaks it.|playfair|2
-vigenere||Polyalphabetic substitution, and the one-time pad as its limiting case.|Another way to flatten frequencies: change the shift at every letter. Taken to its limit, this gives perfect secrecy.|caesar|2
-transpose||Ciphers that permute the positions of letters and leave the letters unchanged.|All the ciphers so far substitute letters. This is the other basic operation, and modern block ciphers alternate the two.|caesar|2
-stego||Hiding the existence of a message inside other data.|Ciphers hide the meaning of a message. This hides the message, and it closes the classical part of the unit.|bits|2
-modular||Arithmetic on remainders mod n, including which numbers have inverses.|You used mod 26 in every classical cipher. Public-key cryptography needs the full theory, and it starts here.|hill|4
-primes||The sieve, unique factorisation and coprimality.|Inverses mod n depend on common factors, and those come from prime factorisation.|modular|8
-euclid||Computing gcd without factoring, and finding modular inverses.|Factoring is slow. Euclid’s algorithm tests coprimality and finds inverses quickly.|modular,primes|4
-groups||The algebraic structures that ciphers compute in.|Addition and multiplication mod n obey fixed rules. Naming those rules lets the same algorithm run on numbers, polynomials or curve points.|modular|4
-field|Galois field ‹GF(2^n)›|Arithmetic on bytes in which every non-zero byte has an inverse.|‹Z_p› is a field only for prime p, and 256 is not prime. AES needs a field with exactly 256 elements, so it uses polynomials.|groups,xor|4,aes
-fermat||Two theorems about powers mod n, and Euler’s totient function.|Back to integers. RSA and primality testing both depend on how powers behave mod n.|modular,primes|8
-primality|Miller-Rabin test|A fast probabilistic test for whether a large number is prime.|Fermat’s theorem says what primes must satisfy. Miller-Rabin turns that into a test.|fermat|8
-crt|Chinese remainder theorem (CRT)|Rebuilding a number from its remainders mod coprime moduli.|You can now find large primes. When ‹n = pq›, this theorem splits work mod n into faster work mod p and mod q.|euclid|8
-dlog||Primitive roots, and the difficulty of inverting modular exponentiation.|Factoring is one hard problem. This is the other, and Diffie-Hellman, ElGamal and DSS rest on it.|fermat|8
-blocks||How to build a strong cipher from many weak rounds: Shannon’s goals and the Feistel network.|Classical ciphers used one substitution or one transposition. A modern block cipher repeats both, keyed, for many rounds.|transpose,xor|3
-sdes|Simplified Data Encryption Standard|A teaching cipher with the structure of DES: 8-bit block, 10-bit key, 2 rounds.|This applies the Feistel network at a size you can work through by hand, and exams often ask you to.|blocks|3
-des|Data Encryption Standard|The US standard block cipher from 1977: 64-bit block, 56-bit key, 16 Feistel rounds.|Same steps as S-DES, scaled up: a larger block, eight S-boxes and 16 rounds.|sdes|des,3
-triple|3DES, Triple Data Encryption Algorithm (TDEA)|DES applied three times to lengthen its key.|The 56-bit DES key can be brute-forced. The quickest repair was to run DES more than once, and twice is not enough.|des|6,tdea
-aes|Advanced Encryption Standard|The NIST standard block cipher since 2001 (Rijndael): 128-bit block, 128, 192 or 256-bit key.|3DES is slow and keeps a 64-bit block. AES replaced it with a new design that is not a Feistel network and works on bytes in ‹GF(2^8)›.|field,des|aes,5
-expand||How AES turns one 16-byte key into 11 round keys.|Every AES round used its own round key. This is where those keys come from.|aes|aes,5
-blowfish||Schneier’s 64-bit Feistel cipher with key-dependent S-boxes and a variable key length.|AES has fixed public S-boxes. Blowfish, from 1993, generates its S-boxes from the key.|blocks|blowfish
-rc5|Rivest Cipher 5|A parameterised cipher built from addition, XOR and data-dependent rotation.|DES, AES and Blowfish all rely on S-boxes. RC5 gets its non-linearity from rotations.|blocks|rfc2040
-modes||ECB, CBC, CFB, OFB and CTR: how to encrypt data longer than one block.|All these ciphers encrypt a single block. Real messages are longer, and how you chain the blocks decides whether patterns leak.|aes,xor|modes,6
-public||Encryption with two related keys, one public and one private.|Every cipher so far needs a secret that both sides already share. This removes that requirement.|symmetric|9
-rsa|Rivest, Shamir and Adleman|The first widely used public-key algorithm, based on factoring.|You know the requirements for a public-key system. RSA meets them using Euler’s theorem.|public,fermat,euclid|9
-keymgmt||Ways to distribute public keys, and to use them to distribute session keys.|RSA works only if you have the right public key. Here is how to be sure whose key it is.|rsa|14
-dh|Diffie-Hellman key exchange|Agreeing on a shared secret over a public channel, based on discrete logarithms.|RSA can transport a session key. Diffie-Hellman lets both sides create one together.|dlog|10
-ec|Elliptic curve cryptography (ECC)|A group of points on a curve, where the discrete log problem is harder than mod p.|Diffie-Hellman works in any group. This group gives equal security with much shorter keys.|dh,groups|10,sizes
-ecdh|Elliptic curve Diffie-Hellman (ECDH)|Key exchange with point multiplication in place of exponentiation.|Same protocol as Diffie-Hellman, now in the curve group you just built.|dh,ec|10,ntu,basrah
-ecelgamal||Public-key encryption of a point, using a one-time mask.|ECDH produces a shared secret. ElGamal uses one to encrypt a message.|ecdh|10,basrah
-authfn||What message authentication must guarantee, and three ways to provide it.|Unit 2 kept messages secret. Secrecy does not stop a message being forged or altered, which is the subject of Unit 3.|attacks,public|12
-mac|Message authentication code|A short keyed tag that proves origin and integrity.|Encryption is an awkward way to authenticate. A MAC does that job directly.|authfn|12
-hash||Functions that map any input to a short digest, and the properties they need.|A MAC needs a key. A hash has none, and it is the building block for HMAC and for signatures.|authfn|11
-hashsec||Birthday attacks, and how long a digest or a key must be.|You saw the three properties a hash needs. This measures how much work it takes to break each one.|hash|11,sha1
-md5|Message Digest 5|Rivest’s 128-bit hash from 1991, now broken.|A first real hash with the Merkle-Damgård structure. Its short digest is one of its problems, as the birthday bound predicts.|hash|rfc1321
-sha|Secure Hash Algorithm|The NIST hash family, traced here with SHA-512.|SHA keeps the MD5 structure, with a longer digest, more rounds and a stronger message schedule.|md5|sha,sha3,11
-hmac|Hash-based message authentication code|The standard way to build a MAC from a hash function.|You have a strong hash and need a keyed tag. Simply prepending the key is unsafe, so HMAC hashes twice.|mac,sha|rfc2104,12
-cmac|Cipher-based message authentication code|A MAC built from a block cipher in CBC mode.|HMAC builds a MAC from a hash. CMAC builds one from AES.|mac,modes,field|rfc4493,cmac,12
-signatures||What a digital signature must guarantee, and protocols that prove who is present.|With a MAC, both sides hold the key, so neither can prove who wrote a message. A signature can.|mac,public|13,15
-rsasign||Signing a hash with the RSA private key.|The most direct way to build a signature: run RSA with the key roles reversed.|rsa,hash,signatures|13,dss5
-elgsign||A signature scheme based on discrete logarithms, with a random value per signature.|RSA signatures rest on factoring. This is the discrete log alternative, and DSA grew out of it.|dlog,signatures|13
-schnorr||A discrete log signature in a small subgroup, with most work done in advance.|ElGamal signatures are as long as p. Working in a subgroup of order q shortens them.|elgsign|13
-dss|Digital Signature Standard and Digital Signature Algorithm|The NIST signature standard and its original algorithm.|DSA combines ElGamal’s equation with Schnorr’s subgroup.|elgsign,schnorr|dss,dss5,13
-ecdsa|Elliptic Curve Digital Signature Algorithm|DSA over an elliptic curve group.|Replace the subgroup mod p with curve points, and signatures and keys get shorter again.|dss,ec|dss5
-kerberos||A trusted third-party service for authenticating users to servers, using only symmetric encryption.|Unit 3 ended with authentication protocols. Kerberos is Needham-Schroeder turned into a real system.|signatures,symmetric|rfc4120,15
-x509||The standard format for public-key certificates, and how chains of them are verified.|Kerberos needs an online server for every login. Certificates let anyone verify a key offline.|keymgmt,rsasign|rfc5280,rfc6960,14
-firewall||What a firewall controls, and what it cannot.|Kerberos and X.509 establish who someone is. A firewall decides which traffic is allowed in at all.|packet|fw,22
-fwtypes||Packet filters, stateful inspection, application proxies and circuit-level gateways.|You know what a firewall should control. These types differ in how much of the traffic they examine.|firewall|fw,rfc1928,22
-fwdesign||Three ways to place routers and a bastion host.|One device is a single point of failure. These designs combine the types you just saw.|fwtypes|22,fw10,fwcfg
-set|Secure Electronic Transaction|A protocol for card payments that hides the card from the merchant and the order from the bank.|An application of certificates, envelopes and signatures together in one protocol.|x509,rsasign|set,glossary
-ids|Intrusion detection system (IDS)|Detecting attackers who are already inside, and protecting password files.|Firewalls fail sometimes. This is the second line of defence.|firewall|ids,20
-viruses||Classes of malware, how viruses and worms spread, and DDoS attacks.|Intruders can be people or programs. This lesson covers the programs.|ids|21,worm,reflect
-counter||Virus scanners, sandboxed analysis and DDoS defences.|Each concealment technique you just saw led to a new kind of scanner.|viruses|21
-trusted||Multilevel security, Bell-LaPadula and the reference monitor.|Scanners look for known Trojans. A trusted system limits what any Trojan can do.|viruses|glossary,blp
-coding||Buffer overflow, SQL injection and cross-site scripting, with their fixes.|Attackers get in through bugs in programs. These are the most common ones, and how to avoid writing them.|viruses|cwe,owasp
-owasp|Open Worldwide Application Security Project|Two ranked lists of common security failures.|You saw three vulnerabilities in detail. These lists show where they rank among all the others.|coding|owasp,cwe
-email||How e-mail travels, how it is attacked, and what services it needs.|Units 2 and 3 gave the building blocks. Unit 5 assembles them into real protocols, starting with e-mail.|attacks|18,mail
-protect||General constructions for private, authenticated e-mail.|You know the services e-mail needs. Here is how to build each one from encryption, hashes and signatures.|email,rsa,rsasign|18,mail
-pgp|Pretty Good Privacy|A complete e-mail security package with decentralised trust.|PGP is the first real system that uses every construction from the last lesson.|protect|rfc4880,18
-smime|Secure/Multipurpose Internet Mail Extensions|The e-mail security standard built on X.509 certificates.|The same services as PGP, with trust that comes from CAs.|pgp,x509|rfc8551,rfc2045,18
-ipsec|IP Security|Security for every IP packet, below the applications.|PGP and S/MIME protect one application. IPsec protects all of them at once.|packet|rfc4301,19
-ah|Authentication Header (AH)|The IPsec protocol for integrity and origin authentication.|You know the two IPsec modes. AH is the simpler of its two protocols.|ipsec,hmac|rfc4302,19
-esp|Encapsulating Security Payload (ESP)|The IPsec protocol for confidentiality, with optional integrity.|AH does not hide anything. ESP does.|ah,modes|rfc4303,19
-ike|Internet Key Exchange, with the Internet Security Association and Key Management Protocol|How IPsec peers authenticate and agree on keys.|AH and ESP assume that keys exist. IKE creates them with Diffie-Hellman.|dh,ipsec|rfc2408,rfc2409,rfc2412,rfc7296
-tlsrec|Secure Sockets Layer and Transport Layer Security|How TLS protects application data once keys exist.|IPsec works below TCP. TLS works above it, inside the application, which is why every browser uses it.|hmac,modes|rfc6101,rfc5246,rfc8996,16
-handshake|Transport Layer Security (TLS) handshake|How a client and server authenticate and derive the keys that the record layer uses.|The record protocol assumed keys. The handshake makes them, using certificates, Diffie-Hellman, hashes and MACs from all five units.|tlsrec,x509,dh|rfc5246,rfc8446,16`;
+bits||The notation for everything that follows: bytes, hex digits and fixed-size blocks.|One byte, two hex digits, a 16-byte block. Everything later is written this way.||1
+xor|Exclusive OR|Bitwise addition mod 2, the operation that mixes a key into data in almost every cipher here.|You can write data as bits. XOR mixes those bits with a key, and the same key takes it out again.|bits/1=Bits|2
+packet||How TCP, IP and link headers wrap your data, and what each router can see.|XOR turns your message into ciphertext C. Now C has to cross a network, and every router on the way can read what it carries.|xor/2=Ciphertext C|1
+attacks||The passive and active attacks from the OSI security architecture.|Your packet passes through routers you do not control. Here is what an attacker at one of them can do.|packet/4=Your packet|x800,glossary,1
+osi|Open Systems Interconnection|ITU-T X.800, the standard vocabulary of attacks, services and mechanisms.|You have seen the attacks. X.800 names the services that stop them, and the mechanisms that provide those services.|attacks/3=Attacks|x800,1
+netmodel||The general model of two principals, an opponent and a shared secret.|Services so far are only names. This puts them to work: Alice, Bob, a shared secret and an opponent.|osi/2=Services|1
+symmetric||Encryption where both sides share one secret key, and how attacks on it are classified.|The model needs a change that only the key can undo. XOR with a key is one, and symmetric ciphers grow from that idea.|netmodel/2=Shared secret,xor/2=XOR|2
+caesar||A substitution cipher that shifts each letter by a fixed key.|The simplest symmetric cipher. The key is a number, and encryption shifts every letter by it.|symmetric/1=Secret key|2
+playfair||A substitution cipher on pairs of letters, using a 5 × 5 key matrix.|Caesar falls because E is still the most common letter, only renamed. Playfair encrypts letters in pairs to hide that.|caesar/4=Letter counts|2
+hill||A substitution cipher on blocks of m letters, using matrix multiplication mod 26.|Playfair mixes two letters at a time. Hill mixes any number of them, with a matrix as the key.|playfair/5=Letter pairs|2
+vigenere||Polyalphabetic substitution, and the one-time pad as its limiting case.|Caesar uses one shift for the whole message. Vigenère changes the shift at every letter.|caesar/2=One shift|2
+transpose||Ciphers that permute the positions of letters and leave the letters unchanged.|Caesar changes the letters and keeps their order. Transposition keeps the letters and changes their order.|caesar/2=The letters|2
+stego||Hiding the existence of a message inside other data.|A cipher hides what a message says. Here you hide that there is a message at all, in the lowest bit of each byte.|bits/1=Lowest bit|2
+modular||Arithmetic on remainders mod n, including which numbers have inverses.|Hill worked mod 26, and its key needed an inverse. This is the full theory of both.|hill/4=mod 26|4
+primes||The sieve, unique factorisation and coprimality.|A number has an inverse mod n only if it shares no factor with n, and factors are made of primes.|modular/4=Inverses|8
+euclid||Computing gcd without factoring, and finding modular inverses.|Finding a common factor by factoring is slow. Euclid finds it by dividing, and gives you the inverse too.|modular/4=Inverses,primes/3=gcd|4
+groups||The algebraic structures that ciphers compute in.|Adding and multiplying mod n follow fixed rules. Name the rules once, and they work for bytes and curves too.|modular/2=mod n|4
+field|Galois field ‹GF(2^n)›|Arithmetic on bytes in which every non-zero byte has an inverse.|AES needs every non-zero byte to have an inverse, but 256 is not prime. The answer is to treat bytes as polynomials and add with XOR.|groups/4=Field,xor/1=XOR|4,aes
+fermat||Two theorems about powers mod n, and Euler’s totient function.|Take powers of a number mod a prime. They always come back to 1 at a known point, and RSA depends on that.|modular/3=mod n,primes/1=Primes|8
+primality|Miller-Rabin test|A fast probabilistic test for whether a large number is prime.|Fermat gives a rule that every prime obeys. If a number breaks the rule, it is not prime.|fermat/2=Fermat’s rule|8
+crt|Chinese remainder theorem (CRT)|Rebuilding a number from its remainders mod coprime moduli.|When ‹n = pq›, you can work mod p and mod q, which is faster, then join the two answers. Inverses do the joining.|euclid/4=Inverses|8
+dlog||Primitive roots, and the difficulty of inverting modular exponentiation.|Powers mod p are quick to compute. Getting from the answer back to the exponent is hard, and Diffie-Hellman relies on it.|fermat/2=Powers mod p|8
+blocks||How to build a strong cipher from many weak rounds: Shannon’s goals and the Feistel network.|Substitution and transposition are each weak alone. A block cipher repeats both for many rounds and adds the key with XOR.|caesar/2=Substitution,transpose/4=Transposition,xor/2=XOR|3
+sdes|Simplified Data Encryption Standard|A teaching cipher with the structure of DES: 8-bit block, 10-bit key, 2 rounds.|The Feistel network again, with 8-bit blocks and 2 rounds, small enough to work out by hand.|blocks/3=Feistel round|3
+des|Data Encryption Standard|The US standard block cipher from 1977: 64-bit block, 56-bit key, 16 Feistel rounds.|The same steps as S-DES, made larger: 64-bit blocks, eight S-boxes and 16 rounds.|sdes/6=The same round|des,3
+triple|3DES, Triple Data Encryption Algorithm (TDEA)|DES applied three times to lengthen its key.|A 56-bit key can be found by trying them all. The quick repair was to run DES three times.|des/6=56-bit key|6,tdea
+aes|Advanced Encryption Standard|The NIST standard block cipher since 2001 (Rijndael): 128-bit block, 128, 192 or 256-bit key.|DES has a short key and small blocks. AES keeps the S-box, drops the Feistel design, and does its arithmetic on bytes in ‹GF(2^8)›.|des/3=S-box,field/4=GF(2^8)|aes,5
+expand||How AES turns one 16-byte key into 11 round keys.|Every AES round used its own round key. This is how all 11 come from the one key you supply.|aes/10=Round key|aes,5
+blowfish||Schneier’s 64-bit Feistel cipher with key-dependent S-boxes and a variable key length.|Another Feistel cipher. DES has fixed S-boxes, and Blowfish makes its own from the key.|blocks/3=Feistel round|blowfish
+rc5|Rivest Cipher 5|A parameterised cipher built from addition, XOR and data-dependent rotation.|Every cipher needs confusion. DES gets it from S-box tables. RC5 has none, and rotates bits by an amount the data decides.|blocks/5=Confusion|rfc2040
+modes||ECB, CBC, CFB, OFB and CTR: how to encrypt data longer than one block.|AES encrypts 16 bytes and real messages are longer. A mode is the rule for joining the blocks, usually with XOR.|aes/12=One block,xor/2=XOR|modes,6
+public||Encryption with two related keys, one public and one private.|With symmetric keys, both sides must already share a secret. Here each person has two keys and can publish one of them.|symmetric/1=Shared key|9
+rsa|Rivest, Shamir and Adleman|The first widely used public-key algorithm, based on factoring.|RSA makes the two keys out of two primes. Euclid finds the private key, and Euler’s theorem is why it undoes the public one.|public/2=Key pair,fermat/4=Euler’s theorem,euclid/4=Inverse|9
+keymgmt||Ways to distribute public keys, and to use them to distribute session keys.|RSA is safe only if the public key you hold really is Bob’s. Here is how you can be sure.|rsa/5=Public key|14
+dh|Diffie-Hellman key exchange|Agreeing on a shared secret over a public channel, based on discrete logarithms.|Powers mod p are easy forwards and hard backwards. Two people can use that to agree on a secret key in public.|dlog/3=Hard to reverse|10
+ec|Elliptic curve cryptography (ECC)|A group of points on a curve, where the discrete log problem is harder than mod p.|Diffie-Hellman works in any group where going backwards is hard. Points on a curve form one, and its keys are much shorter.|dh/5=Shared key,groups/1=Group|10,sizes
+ecdh|Elliptic curve Diffie-Hellman (ECDH)|Key exchange with point multiplication in place of exponentiation.|The same exchange as Diffie-Hellman, with points on a curve in place of powers mod p.|dh/4=The exchange,ec/3=Curve points|10,ntu,basrah
+ecelgamal||Public-key encryption of a point, using a one-time mask.|ECDH leaves both sides holding the same secret point. Add it to a message point, and the message is encrypted.|ecdh/4=Shared point|10,basrah
+authfn||What message authentication must guarantee, and three ways to provide it.|Encryption keeps a message secret. It does not prove who sent it, or that nobody changed it on the way.|attacks/5=Modification,public/4=Private key|12
+mac|Message authentication code|A short keyed tag that proves origin and integrity.|Of the three ways to authenticate, this is the direct one: a short tag that only someone with the key can make.|authfn/2=Authenticator|12
+hash||Functions that map any input to a short digest, and the properties they need.|A MAC needs a key. A hash shrinks any message to a short digest with no key at all.|authfn/2=Hash function|11
+hashsec||Birthday attacks, and how long a digest or a key must be.|A hash must resist three attacks. Now count how much work each attack takes.|hash/4=Three attacks|11,sha1
+md5|Message Digest 5|Rivest’s 128-bit hash from 1991, now broken.|A real hash built the Merkle-Damgård way: one block at a time, each result feeding the next.|hash/5=Block by block|rfc1321
+sha|Secure Hash Algorithm|The NIST hash family, traced here with SHA-512.|The same plan as MD5, with a longer digest and more rounds, because MD5 is broken.|md5/3=The same plan|sha,sha3,11
+hmac|Hash-based message authentication code|The standard way to build a MAC from a hash function.|You need a tag, and you have a fast hash. HMAC mixes the key into the hash safely, by hashing twice.|mac/1=Tag,sha/6=SHA-512|rfc2104,12
+cmac|Cipher-based message authentication code|A MAC built from a block cipher in CBC mode.|HMAC makes a tag from a hash. CMAC makes one from AES, by running CBC and keeping only the last block.|mac/1=Tag,modes/3=CBC,field/3=Multiply by x|rfc4493,cmac,12
+signatures||What a digital signature must guarantee, and protocols that prove who is present.|With a MAC, Bob has the key too, so he could have made the tag himself. A signature uses a key that only Alice has.|mac/5=Shared key,public/4=Private key|13,15
+rsasign||Signing a hash with the RSA private key.|Use the RSA key pair the other way round. Alice applies her private key to the hash, and anyone can check it with her public key.|rsa/5=Key pair,hash/1=Digest,signatures/1=Signature|13,dss5
+elgsign||A signature scheme based on discrete logarithms, with a random value per signature.|RSA signatures are safe because factoring is hard. These are safe because discrete logs are hard.|dlog/3=Discrete log,signatures/1=Signature|13
+schnorr||A discrete log signature in a small subgroup, with most work done in advance.|An ElGamal signature is as long as p. Schnorr works in a small subgroup, so the signature gets much shorter.|elgsign/2=Signature|13
+dss|Digital Signature Standard and Digital Signature Algorithm|The NIST signature standard and its original algorithm.|DSA takes its equation from ElGamal and its small subgroup from Schnorr.|elgsign/2=Equation,schnorr/1=Subgroup|dss,dss5,13
+ecdsa|Elliptic Curve Digital Signature Algorithm|DSA over an elliptic curve group.|DSA with curve points in place of powers mod p. The keys get much shorter for the same strength.|dss/3=DSA,ec/2=Point addition|dss5
+kerberos||A trusted third-party service for authenticating users to servers, using only symmetric encryption.|In Needham-Schroeder, Alice carried a ticket to Bob. Kerberos turns that ticket into one login for a whole network.|signatures/4=Ticket,symmetric/1=Shared keys|rfc4120,15
+x509||The standard format for public-key certificates, and how chains of them are verified.|An authority can sign a statement that says whose key this is. X.509 is the standard form of that statement.|keymgmt/4=Certificate,rsasign/2=Signature|rfc5280,rfc6960,14
+firewall||What a firewall controls, and what it cannot.|Every packet shows its addresses and ports. A firewall reads them and decides what may enter.|packet/2=IP header|fw,22
+fwtypes||Packet filters, stateful inspection, application proxies and circuit-level gateways.|You know what a firewall should control. The types differ in how much of the traffic they read.|firewall/2=What to control|fw,rfc1928,22
+fwdesign||Three ways to place routers and a bastion host.|One firewall can fail. These designs combine the types you just saw, so an attacker must get past more than one.|fwtypes/1=Packet filter|22,fw10,fwcfg
+set|Secure Electronic Transaction|A protocol for card payments that hides the card from the merchant and the order from the bank.|A card payment needs both: certificates to know who is who, and a signature that ties the order to the payment.|x509/2=Certificate,rsasign/2=Signature|set,glossary
+ids|Intrusion detection system (IDS)|Detecting attackers who are already inside, and protecting password files.|A firewall misses some attacks. This is how you notice someone who got through.|firewall/3=What gets past|ids,20
+viruses||Classes of malware, how viruses and worms spread, and DDoS attacks.|An intruder can also be a program. These are the kinds, and how each one spreads.|ids/1=Intruders|21,worm,reflect
+counter||Virus scanners, sandboxed analysis and DDoS defences.|Each trick a virus uses to hide led to a new way of finding it.|viruses/5=Hiding tricks|21
+trusted||Multilevel security, Bell-LaPadula and the reference monitor.|Scanners catch the programs they know. A trusted system limits the damage from one that nobody has seen.|viruses/1=Trojan horse|glossary,blp
+coding||Buffer overflow, SQL injection and cross-site scripting, with their fixes.|Worms get in through bugs. These are the common ones, and how to write code without them.|viruses/6=Worm|cwe,owasp
+owasp|Open Worldwide Application Security Project|Two ranked lists of common security failures.|You saw three bugs up close. These lists show where they rank among all the others.|coding/2=SQL injection|owasp,cwe
+email||How e-mail travels, how it is attacked, and what services it needs.|E-mail passes through many servers, and each one is a place to read it, change it or fake it.|attacks/1=Attacks|18,mail
+protect||General constructions for private, authenticated e-mail.|E-mail needs secrecy and proof of the sender. You already have the parts: RSA to send a key, and RSA to sign.|email/3=What it needs,rsa/6=Encrypt,rsasign/2=Sign|18,mail
+pgp|Pretty Good Privacy|A complete e-mail security package with decentralised trust.|PGP is a real program that does the steps you just saw, in order.|protect/2=Envelope|rfc4880,18
+smime|Secure/Multipurpose Internet Mail Extensions|The e-mail security standard built on X.509 certificates.|The same protection as PGP. The trust comes from certificates in place of friends’ signatures.|pgp/1=Same services,x509/4=Certificates|rfc8551,rfc2045,18
+ipsec|IP Security|Security for every IP packet, below the applications.|PGP protects only e-mail. IPsec protects every packet, whichever program sent it.|packet/2=IP packet|rfc4301,19
+ah|Authentication Header (AH)|The IPsec protocol for integrity and origin authentication.|IPsec needs proof that a packet was not changed. AH adds a header with an HMAC tag in it.|ipsec/2=IPsec,hmac/4=HMAC tag|rfc4302,19
+esp|Encapsulating Security Payload (ESP)|The IPsec protocol for confidentiality, with optional integrity.|AH leaves the data readable. ESP encrypts it.|ah/2=Packet,modes/3=CBC|rfc4303,19
+ike|Internet Key Exchange, with the Internet Security Association and Key Management Protocol|How IPsec peers authenticate and agree on keys.|AH and ESP need the same keys on both sides. IKE makes those keys with Diffie-Hellman.|dh/7=Diffie-Hellman,ipsec/3=SA|rfc2408,rfc2409,rfc2412,rfc7296
+tlsrec|Secure Sockets Layer and Transport Layer Security|How TLS protects application data once keys exist.|TLS cuts your data into pieces. In TLS 1.2 with CBC, each piece gets an HMAC tag and is then encrypted.|hmac/4=HMAC tag,modes/3=CBC|rfc6101,rfc5246,rfc8996,16
+handshake|Transport Layer Security (TLS) handshake|How a client and server authenticate and derive the keys that the record layer uses.|The record layer needs keys. In the handshake, a certificate proves who the server is and Diffie-Hellman makes the secret.|tlsrec/5=Keys needed,x509/3=Certificate,dh/7=Diffie-Hellman|rfc5246,rfc8446,16`;
 export const GUIDE: Record<string, Guide> = Object.fromEntries(
   TABLE.trim()
     .split('\n')
@@ -153,7 +155,9 @@ export const GUIDE: Record<string, Guide> = Object.fromEntries(
           full,
           what,
           why,
-          uses: uses ? uses.split(',') : [],
+          uses: uses
+            ? uses.split(',').map((u) => (([at, gives]) => ({ id: at.split('/')[0], step: +at.split('/')[1], gives }))(u.split('=')))
+            : [],
           sources: src.split(',').map((k) => (/^\d+$/.test(k) ? SLIDES(+k) : SOURCES[k])),
         },
       ];

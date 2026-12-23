@@ -65,7 +65,7 @@ const BELT = { x: -330, y: 168 },
   KEY: P3 = [190, -100];
 
 function drawWorks() {
-  const slab = box(-350, -215, -24, 845, 455, 24, ['#A9BFDB', '#C3D4E9', '#E6EEF8']);
+  const slab = box(-350, -215, -24, 845, 455, 24, ['var(--slab-l)', 'var(--slab-r)', 'var(--slab)']);
 
   let holes = '',
     heads = '';
@@ -467,7 +467,7 @@ export const STEPS: {
   {
     title: 'AddRoundKey',
     line: () =>
-      'XOR the state with a round key. This is the only step that uses the key. It runs once before round 1 and at the end of every round.',
+      'XOR each byte of the state with the matching byte of a round key. This is the only step that uses the key. It runs once before round 1 and at the end of every round.',
     exam: [
       'This step is AddRoundKey: state XOR round key.',
       'First byte: 32 ⊕ 2b = 19.',
@@ -491,7 +491,7 @@ export const STEPS: {
     title: 'SubBytes: substitute',
     board: 'sbox',
     line: (i) =>
-      `0x${hex(keyed[i])} becomes 0x${hex(swapped[i])}. The S-box is the inverse in ‹GF(2^8)› followed by an affine map, and it is the only non-linear step in AES.`,
+      `0x${hex(keyed[i])} becomes 0x${hex(swapped[i])}. The table is built from each byte’s inverse in ‹GF(2^8)›, followed by a fixed mixing of its bits. It is the only non-linear step in AES.`,
     exam: [
       'S-box[19] = d4 in the official example (FIPS 197).',
       'SubBytes is the only non-linear step in AES. Without it the cipher could be solved like simultaneous equations.',
@@ -537,7 +537,8 @@ export const STEPS: {
   {
     title: 'MixColumns: XOR',
     board: 'bits',
-    line: (i) => `Addition in ‹GF(2^8)› is XOR, so each output bit is the parity of its column. The result is 0x${hex(mixed[i])}.`,
+    line: (i) =>
+      `Adding in ‹GF(2^8)› is XOR. Go down each column of bits: an odd number of 1s gives 1, an even number gives 0. The result is 0x${hex(mixed[i])}.`,
     exam: [
       'Adding in GF(2^8) is just XOR.',
       'First byte: {b3} ⊕ {da} ⊕ {5d} ⊕ {30} = {04}.',

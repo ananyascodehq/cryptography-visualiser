@@ -109,7 +109,7 @@ const lesson: Lesson = {
     ),
     flowStep(
       'One round',
-      '‹L = L ⊕ P_i›, then ‹R = R ⊕ F(L)›, then swap. It is a Feistel network with 16 rounds, plus a final XOR with ‹P_17› and ‹P_18›.',
+      'XOR the left half with the subkey ‹P_i›. Put the result through F and XOR it into the right half. Then swap the halves. After 16 rounds, ‹P_17› and ‹P_18› are XORed in at the end.',
       [
         'L = L ⊕ P_i. R = R ⊕ F(L). Then swap L and R.',
         'After 16 rounds, undo the last swap, then XOR with P17 and P18.',

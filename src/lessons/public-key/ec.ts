@@ -27,7 +27,7 @@ const ink = (pts: number[][], c: string, w = 3, u = 1) =>
 
 const AXES = ink([px(-1.6, 0), px(3.7, 0)], '#9DB2D0', 2) + ink([px(0, -6.4), px(0, 6.4)], '#9DB2D0', 2);
 
-const CURVE = ink([...half(-1)].reverse().concat(half(1)), '#2D63E8', 5);
+const CURVE = ink([...half(-1)].reverse().concat(half(1)), 'var(--blue)', 5);
 
 const dot = (x: number, y: number, l: string, m: Mat, u = 1) =>
   u
@@ -56,7 +56,7 @@ const F23 = () =>
             [g23(i), g23(0)],
             [g23(i), g23(22)],
           ],
-          '#CBD8E9',
+          'var(--slab-r)',
           1,
         ) +
         ink(
@@ -64,7 +64,7 @@ const F23 = () =>
             [g23(0), g23(i)],
             [g23(22), g23(i)],
           ],
-          '#CBD8E9',
+          'var(--slab-r)',
           1,
         ),
     ).join(''),
@@ -83,12 +83,12 @@ const lesson: Lesson = {
         'An extra point O, "at infinity", plays the part of zero.',
       ],
       2.4,
-      (t) => ({ cam: PC, art: AXES + ink([...half(-1)].reverse().concat(half(1)), '#2D63E8', 5, ease(t, 0.3, 1.8)) }),
+      (t) => ({ cam: PC, art: AXES + ink([...half(-1)].reverse().concat(half(1)), 'var(--blue)', 5, ease(t, 0.3, 1.8)) }),
       PLOT,
     ),
     step(
       'Point addition',
-      'The line through P and Q meets the curve at a third point. Reflect that in the x-axis to get ‹P + Q›. With this operation the points form an abelian group with identity O.',
+      'Draw the line through P and Q. It meets the curve at a third point. Reflect that in the x-axis to get ‹P + Q›. With this operation the points form an abelian group with identity O.',
       [
         'Here (0, −1) + (1, 1) = (3, −5).',
         'Slope λ = (yQ − yP)/(xQ − xP). xR = λ² − xP − xQ. yR = λ(xP − xR) − yP.',

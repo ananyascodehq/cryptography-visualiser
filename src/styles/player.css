@@ -27,7 +27,7 @@ main {
   pointer-events: none;
 }
 .bar .btn {
-  background: #fff;
+  background: var(--paper);
   pointer-events: auto;
 }
 .bar .btn:hover {
@@ -51,7 +51,7 @@ aside {
   width: min(360px, calc(100% - 32px));
   max-height: calc(100% - 88px);
   overflow: auto;
-  background: #fff;
+  background: var(--paper);
   border-radius: 14px;
   padding: 18px 22px 20px;
 }
@@ -78,7 +78,7 @@ aside li + li {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fff;
+  background: var(--paper);
   border-radius: 10px;
   padding: 0 6px 0 14px;
   font-size: 15px;
@@ -87,7 +87,7 @@ aside li + li {
 select {
   font: 650 16px var(--sans);
   color: var(--ink);
-  background: #fff;
+  background: var(--paper);
   border: 0;
   border-radius: 8px;
   min-height: 44px;
@@ -155,7 +155,7 @@ footer {
     z-index: 1;
     right: 12px;
     bottom: 12px;
-    background: #fff;
+    background: var(--paper);
   }
   .near .picture {
     width: 200%;

@@ -6,6 +6,7 @@ import { SECTION_ART, UNIT_ART } from '../draw/course-art.ts';
 import { openContents } from '../ui/Contents.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { LessonLink } from '../ui/LessonLink.tsx';
+import { ThemeButton } from '../ui/ThemeButton.tsx';
 
 const Art = ({ of, tint }: { of: string; tint?: string }) => (
   <svg viewBox="-155 -172 310 250" style={{ background: tint }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: of }} />
@@ -61,6 +62,7 @@ export function Home() {
             <Icon name="book" />
             Full forms
           </a>
+          <ThemeButton />
           <a className="btn main" href={`#/${at.id}${step ? `/${step}` : ''}`}>
             {started ? 'Continue' : 'Start'} with {at.no} {at.title}
             <Icon name="next" />
